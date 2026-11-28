@@ -2,7 +2,7 @@
 
 Fortschritts-Tracker für die ATPLQ-Fragenpools (EASA 2020, Filter „Only Real Exam Questions“: Germany, Austro Control, Spain).
 
-**App:** https://jannik209.github.io/ATPLQ-Tracker/
+**App:** https://atplq-tracker.github.io
 
 - Eigenes Konto (E-Mail + Passwort), Stand auf allen Geräten gleich
 - Tests starten („In Arbeit“), abschließen oder abbrechen, Ergebnisse nachtragen
