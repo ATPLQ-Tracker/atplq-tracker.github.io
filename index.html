@@ -210,6 +210,8 @@ const tr=(k,...a)=>{let r=lang==="en"?(EN[k]!=null?EN[k]:k):(DE[k]!=null?DE[k]:k
 let infoK=["Lade Daten …",""];
 /* Neuigkeiten: neuester Eintrag zuerst. Bei jedem Update hier ergänzen. */
 const NEWS=[
+ {v:"1.7",d:"2026-11-28",de:["Der Verlauf aller Tests steht auf der Startseite jetzt weiter oben, direkt unter den Kennzahlen."],
+  en:["The history of all tests now sits higher up on the home page, right below the key figures."]},
  {v:"1.6",d:"2026-11-28",de:["Info-Knopf oben in der Leiste: Hier stehen ab jetzt alle Neuerungen. Ein roter Punkt zeigt, dass es etwas Neues gibt."],
   en:["Info button in the top bar: all new features are listed here from now on. A red dot means there's something new."]},
  {v:"1.5",d:"2026-11-28",de:["Startseite zeigt „Ø aller Tests“ (wie bei ATPLQ) und die Zahl der Fragen.","In den Einstellungen unter „Anzeige“ wählst du, ob „Fragen beantwortet“ (mit Wiederholungen) oder „Fragen gesehen“ (jeder Pool einmal) gezählt wird."],
@@ -457,6 +459,7 @@ function renderHome(){
     <div><b style="color:${avgAll==null?"inherit":"var(--"+cls(avgAll)+")"}">${avgAll==null?"–":avgAll+" %"}</b><span>${tr("Ø aller Tests")}</span></div>
     <div><b>${hm(mins).replace(" h","")}</b><span>${tr("Stunden Lernzeit")}</span></div>
   </div>
+  <section><div class="sh"><h2>${tr("Verlauf aller Tests")}</h2>${segHtml("home")}</div><div class="panel"><div class="fig" id="fig"></div></div></section>
   ${R.length?`<section><div class="sh"><h2>${tr("In Arbeit")}</h2></div><div class="panel">${R.map(e=>`
     <div class="runrow"><div><span class="code">${esc(e.code)}</span> ${esc((findPool(S,e.code)||{}).title||"")}
       <div class="sub" style="margin:2px 0 0">${e.mode==="exam"?"Exam":"Study"} · ${tr("seit {0} ({1} Tage)",fd(e.start),days(e.start,today()))}</div></div>
@@ -469,7 +472,6 @@ function renderHome(){
         <span class="cells">${i.chs.map(x=>`<i class="${x.running&&x.frac<1?"p":x.frac>=1?cls(x.p):x.frac>0?"h":""}" style="--f:${Math.round(x.frac*100)}%" title="${esc(x.c.code+" "+x.c.title)}"></i>`).join("")}</span></span>
       <span class="sr"><span class="lt">${i.lastP==null?tr("noch kein Test"):tr("zuletzt")+"<br><b>"+i.lastP+" %</b>"}</span>${ring(i.prog,cls(i.lastP))}</span>
     </button>`).join("")}</div></section>
-  <section><div class="sh"><h2>${tr("Verlauf aller Tests")}</h2>${segHtml("home")}</div><div class="panel"><div class="fig" id="fig"></div></div></section>
   <section><div class="sh"><h2>${tr("Zuletzt abgeschlossen")}</h2></div>${histTable(S,recent,false)}</section>`;
   drawChart(D.filter(e=>(e.mode==="exam")===(chartMode.home==="exam")),S);
 }
