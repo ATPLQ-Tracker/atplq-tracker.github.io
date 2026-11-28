@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="ATPLQ Tracker">
 <meta name="theme-color" content="#0a5bd6">
 <title>ATPLQ Tracker</title>
+<script>try{var t=localStorage.getItem("atplq-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -33,6 +34,8 @@ h1{font-size:clamp(30px,4vw,44px)}h2{font-size:22px}h3{font-size:17px}
 header.top{border-bottom:1px solid var(--line);padding:22px 0 18px}
 .toprow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
 .sub{color:var(--mut);font-size:14px;margin-top:6px}
+#btnTheme{display:inline-flex;align-items:center;gap:7px}
+#btnTheme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .cd{display:flex;flex-wrap:wrap;gap:10px}
 .cd div{border:1px solid var(--line);border-radius:10px;padding:7px 12px;min-width:118px}
 .cd b{display:block;font-family:"B612 Mono",monospace;font-size:22px;line-height:1.1}
@@ -42,7 +45,7 @@ header.top{border-bottom:1px solid var(--line);padding:22px 0 18px}
 button,.btn{font:inherit;font-size:15px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 14px;min-height:44px;cursor:pointer}
 button:hover{border-color:var(--mut)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.strip:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 50%,transparent);outline-offset:1px}
-button.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#08111f);font-weight:600}
 button.ghost{border-color:transparent;background:transparent}
 button.sm{min-height:34px;padding:5px 10px;font-size:14px}
 button.danger{color:var(--r)}
@@ -116,7 +119,7 @@ textarea{min-height:70px;resize:vertical}
 .dact .sp{margin-right:auto}
 .err{color:var(--r);font-size:14px}
 .exrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
-body.out .bar>button,body.out #countdown{display:none}
+body.out .bar>button:not(#btnTheme),body.out #countdown{display:none}
 .login{max-width:480px;margin:32px auto}
 .login form{display:grid;gap:14px;padding:24px}
 .login .sub{margin:0}
@@ -141,6 +144,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mut);fon
     <button class="pri" id="btnStart">Test starten</button>
     <button id="btnAdd">Ergebnis eintragen</button>
     <button class="ghost" id="btnSettings">Termine &amp; Backup</button>
+    <button class="ghost" id="btnTheme" aria-label="Hell- oder Dunkelmodus"></button>
     <span id="acct" style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap"></span>
   </div>
   <div id="banner"></div>
@@ -576,6 +580,14 @@ async function importData(o){
 document.getElementById("btnStart").onclick=()=>entryDialog({status:"running",code:curSubj()?curSubj()+"-01":""});
 document.getElementById("btnAdd").onclick=()=>entryDialog({status:"done",end:today(),code:curSubj()?curSubj()+"-01":""});
 document.getElementById("btnSettings").onclick=settingsDialog;
+const themeBtn=document.getElementById("btnTheme"), darkMQ=matchMedia("(prefers-color-scheme: dark)");
+const isDark=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":darkMQ.matches};
+const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const paintTheme=()=>{themeBtn.innerHTML=isDark()?SUN+"Hell":MOON+"Dunkel"};
+themeBtn.onclick=()=>{const t=isDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("atplq-theme",t)}catch(e){};paintTheme();if(typeof paint==="function")paint()};
+darkMQ.addEventListener&&darkMQ.addEventListener("change",paintTheme);
+paintTheme();
 const curSubj=()=>{const m=/^#s-(\d{3})$/.exec(location.hash);return m?m[1]:null};
 V.addEventListener("click",ev=>{
   const t=ev.target.closest("button,[data-subj]"); if(!t) return;
