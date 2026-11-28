@@ -6,12 +6,15 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
     // Feedback: angemeldete Nutzer dürfen nur neue Nachrichten anlegen.
-    // Lesen geht nur über die Firebase-Konsole (Projektinhaber).
+    // Lesen, als erledigt markieren und löschen darf nur der Entwickler.
+    // ADMIN_EMAIL wird nur in der Firebase-Konsole eingetragen, nicht hier im öffentlichen Code.
     match /feedback/{id} {
       allow create: if request.auth != null
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.text is string
         && request.resource.data.text.size() <= 4000;
+      allow read, update, delete: if request.auth != null
+        && request.auth.token.email == "ADMIN_EMAIL";
     }
   }
 }
