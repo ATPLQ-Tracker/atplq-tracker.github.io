@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ATPLQ Tracker">
-<meta name="theme-color" content="#0a5bd6">
+<meta name="theme-color" content="#0a0e13">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>ATPLQ Tracker</title>
-<script>try{var t=localStorage.getItem("atplq-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t=null;try{t=localStorage.getItem("atplq-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool, calm and precise like a cockpit checklist
    IDEA a flight progress strip board: one strip per subject, cells per chapter
@@ -212,6 +212,48 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mut);fon
 .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:empty{display:none}.stack td.note{max-width:none}}
 @media(prefers-reduced-motion:no-preference){.cells i{transition:background .3s}}
 @media(prefers-reduced-motion:reduce){.toast,.ring .pr{transition:none}.toast .tk svg path{animation:none;stroke-dashoffset:0}}
+/* ===== Design A: Glass Cockpit – dunkel wie ein ECAM/PFD, helle Variante für den Umschalter ===== */
+:root{--bg:light-dark(#eef2f6,#0a0e13);--card:light-dark(#ffffff,#0d151d);--card2:light-dark(#f4f7fa,#111b25);--ink:light-dark(#0e1a24,#e4eef5);--mut:light-dark(#4e6172,#8397a8);--line:light-dark(#d3dce4,#1d2834);--panel:light-dark(#f4f7fa,#111b25);--blue:light-dark(#0070b3,#38c6ff);--onblue:light-dark(#ffffff,#04121c);--num:light-dark(#0d7a42,#37e07b);--g:light-dark(#12894a,#37e07b);--y:light-dark(#a86f00,#ffb31f);--r:light-dark(#c42638,#ff5468);--off:light-dark(#dfe6ec,#1a2430);--gbg:light-dark(#dff3e7,#0f2a1b);--ybg:light-dark(#fbefd2,#2e2410);--rbg:light-dark(#fbe1e4,#331418)}
+body{font-family:"Fira Sans",system-ui,sans-serif;background:var(--bg)}
+:root[data-theme=dark] body{background:radial-gradient(1200px 600px at 80% -10%,#10324a 0%,transparent 60%) no-repeat,#0a0e13}
+:root[data-theme=light] body{background:radial-gradient(1200px 600px at 80% -10%,#d4eaf7 0%,transparent 60%) no-repeat,#eef2f6}
+h1,h2,h3{font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;letter-spacing:0}
+header.top{border-bottom:1px solid var(--line);background:transparent}
+.cd div{background:var(--card);border-color:var(--line);border-radius:6px}
+.cd b{color:var(--num)}
+.cd .soon b{color:var(--blue)}
+button,.btn{background:var(--card);border-color:var(--line);color:var(--ink);border-radius:6px}
+button:hover{border-color:var(--blue)}
+button.pri{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+button.ghost{background:transparent;border-color:transparent}
+button.ghost:hover{border-color:var(--line)}
+input,select,textarea{background:var(--card)}
+.stats{background:transparent;border:0;gap:10px;overflow:visible}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.stats b{color:var(--num);font-size:28px}
+.panel{background:var(--card);border-color:var(--line);border-radius:8px}
+.fig svg polyline{stroke:var(--blue)}
+.board{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.strip{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-radius:8px;grid-template-columns:58px minmax(0,1fr) auto;min-height:92px}
+.strip:hover{background:var(--card2)}
+.strip .code{color:var(--blue);font-size:22px}
+.strip .nm{font-size:15px}
+.cells{height:10px;gap:2px}
+.cells i{border-radius:1px}
+:root[data-theme=dark] .ring .pr{filter:drop-shadow(0 0 4px rgba(56,198,255,.35))}
+.ring{width:58px;height:58px}
+.ring svg{width:58px;height:58px}
+.sr{flex-direction:column-reverse;gap:2px;text-align:center;justify-content:center;min-width:74px}
+.sr .lt{font-size:12px;line-height:1.2}
+.sr .lt br{display:none}
+.sr .lt b{font-size:13px;margin-left:.3em}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--onblue)}
+.ch{background:var(--card);border-color:var(--line);border-radius:8px}
+.row.head{background:var(--card2)}
+dialog{background:var(--card)}
+.sres{background:var(--card)}
+.slide,.help{background:var(--card2)}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:52px minmax(0,1fr) auto}.stats b{font-size:24px}}
 </style>
 </head>
 <body class="out">
@@ -255,6 +297,8 @@ const tr=(k,...a)=>{let r=lang==="en"?(EN[k]!=null?EN[k]:k):(DE[k]!=null?DE[k]:k
 let infoK=["Lade Daten …",""];
 /* Neuigkeiten: neuester Eintrag zuerst. Bei jedem Update hier ergänzen. */
 const NEWS=[
+ {v:"2.3",d:"2026-11-29",de:["Neues Design „Glass Cockpit“: dunkel wie ein Airbus-Display, Fächer als Kacheln im Raster. Über den Hell/Dunkel-Knopf gibt es eine helle Variante.","Fehler behoben: Beim Einspielen eines Backups bleibt jetzt erhalten, ob ein Test nur einen Teil des Pools hatte."],
+  en:["New “Glass Cockpit” design: dark like an Airbus display, subjects as tiles in a grid. The light/dark button switches to a light variant.","Bug fixed: restoring a backup now keeps whether a test only covered part of a pool."]},
  {v:"2.2",d:"2026-11-28",de:["Feedback kommt jetzt gesammelt beim Entwickler an und wird dort bearbeitet – danke für jede Nachricht!"],
   en:["Feedback now arrives in one place for the developer and gets worked through – thanks for every message!"]},
  {v:"2.1",d:"2026-11-28",de:["Suche: Oben im Suchfeld findest du jeden Pool per Nummer oder Begriff (z. B. „VOR“, „062-02“). Tipp: Taste „/“ springt ins Suchfeld.","„Wiederholen“ auf der Startseite: alle Pools, deren letztes Ergebnis unter 75 % liegt – mit einem Klick neu starten.","Kurzanleitung beim ersten Start (überspringbar, jederzeit in den Einstellungen unter „Hilfe“).","Feedback senden: in den Einstellungen und hier bei den Neuigkeiten.","Offline-Modus: Die App funktioniert auch ohne Internet und gleicht Einträge später automatisch ab."],
@@ -888,7 +932,7 @@ async function exportData(){
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 async function importData(o){
-  const clean=o.entries.filter(e=>e&&typeof e.code==="string"&&/^\d{3}(-\d{2}){0,2}$/.test(e.code)).map(e=>({id:/^[A-Za-z0-9_-]{1,60}$/.test(e.id||"")?e.id:uid(),code:e.code,mode:e.mode==="exam"?"exam":"study",status:["running","done","aborted"].includes(e.status)?e.status:"done",start:isoOK(e.start)?e.start:today(),end:isoOK(e.end)?e.end:null,correct:e.correct==null?null:+e.correct,total:e.total==null?null:+e.total,minutes:e.minutes==null?null:+e.minutes,note:String(e.note||""),created:+e.created||Date.now(),updated:Date.now()}));
+  const clean=o.entries.filter(e=>e&&typeof e.code==="string"&&/^\d{3}(-\d{2}){0,2}$/.test(e.code)).map(e=>({id:/^[A-Za-z0-9_-]{1,60}$/.test(e.id||"")?e.id:uid(),code:e.code,mode:e.mode==="exam"?"exam":"study",status:["running","done","aborted"].includes(e.status)?e.status:"done",start:isoOK(e.start)?e.start:today(),end:isoOK(e.end)?e.end:null,correct:e.correct==null?null:+e.correct,total:e.total==null?null:+e.total,minutes:e.minutes==null?null:+e.minutes,note:String(e.note||""),created:+e.created||Date.now(),updated:Date.now(),...(e.full===false?{full:false}:{})}));
   const old=entries.slice();
   if(o.settings) settings={exams:Array.isArray(o.settings.exams)?o.settings.exams:DEFAULT_EXAMS,over:o.settings.over||{},added:Array.isArray(o.settings.added)?o.settings.added:[],notes:o.settings.notes&&typeof o.settings.notes==="object"?o.settings.notes:{},lang:o.settings.lang==="en"||o.settings.lang==="de"?o.settings.lang:undefined,qcount:o.settings.qcount==="seen"?"seen":undefined};
   const ops=[...old.filter(e=>!clean.find(c=>c.id===e.id)).map(e=>b=>b.delete(uref("entries",e.id))),...clean.map(e=>{const {id,...body}=e;return b=>b.set(uref("entries",id),body)})];
