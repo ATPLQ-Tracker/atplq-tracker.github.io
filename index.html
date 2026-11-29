@@ -326,6 +326,48 @@ dialog{background:var(--card)}
 .sres{background:var(--card)}
 .slide,.help{background:var(--card2)}
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:52px minmax(0,1fr) auto}.stats b{font-size:24px}}
+.tarr{font-family:"B612 Mono",monospace;font-weight:700;margin-left:5px;font-size:15px;line-height:1}.tarr.up{color:var(--g)}.tarr.dn{color:var(--r)}
+.pw{display:inline-flex;align-items:center;white-space:nowrap}
+.mcount{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--blue);color:var(--onblue);font-size:12px;font-weight:700;line-height:1}
+.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vertical-align:-3px}
+.qin{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);min-height:44px;overflow:hidden}
+.qin:focus-within{outline:3px solid color-mix(in srgb,var(--blue) 50%,transparent);outline-offset:1px}
+.qin .num{padding-left:10px;color:var(--mut);font-family:"B612 Mono",monospace;font-size:15px}
+.qin input{border:0;min-height:42px;padding-left:6px;font-family:"B612 Mono",monospace;background:transparent}
+.qin input:focus-visible{outline:0}
+.mimg img{max-width:100%;max-height:280px;border-radius:6px;border:1px solid var(--line);display:block}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px}.chk input{width:22px;min-height:22px}
+.mkadd{display:grid;gap:10px;border:1px dashed color-mix(in srgb,var(--blue) 45%,var(--line));border-radius:10px;padding:12px 14px;background:var(--card2)}
+.mkah{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+#mkRows{display:grid;gap:8px}
+.mkr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mkr .qin{flex:0 0 150px}.mkr .mkno{flex:1 1 140px;min-width:0;width:auto}
+.mkr .mkth img{height:40px;max-width:70px;object-fit:cover;border-radius:4px;border:1px solid var(--line);display:block}
+.mkr .mkth:empty{display:none}
+.mkr button.sm{min-width:40px}
+.mkf{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.mkf select{width:auto;min-width:220px;max-width:100%}
+.mkl{padding-top:4px;padding-bottom:4px}
+.mk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.mk:first-child{border-top:0}
+.mk.flash{animation:flash 1.6s ease}
+.mkchk input{width:22px;min-height:22px;margin:3px 0 0}
+.mkh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.mk .qid{font-weight:700;color:var(--num)}
+.mk.ok .mkh>span:not(.pill),.mk.ok .mkn{opacity:.6}
+.mkn{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin-top:4px}
+.mki img{max-width:min(100%,640px);max-height:420px;border-radius:6px;border:1px solid var(--line);margin-top:8px;cursor:zoom-in;display:block}
+.mka{display:flex;gap:6px}
+.mkbadge{color:var(--blue)}.mkbadge svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.bigimg{max-width:100%;border-radius:6px;display:block;margin:0 auto}
+.asl{list-style:none;margin:0;padding:0}
+.as{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.as:first-child{border-top:0;padding-top:0}.as:last-child{padding-bottom:0}
+.asn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--blue);color:var(--blue);font-family:"B612 Mono",monospace;font-size:14px}
+button.aslink{border:0;background:none;padding:0;min-height:0;text-align:left;font-weight:600;color:var(--ink);font-size:16px}button.aslink:hover{color:var(--blue)}
+.asw{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:4px;align-items:center}
+.asw .pill{font-size:12px;padding:1px 7px}
+@media(max-width:600px){.as{grid-template-columns:28px minmax(0,1fr)}.as>button.sm{grid-column:2;justify-self:start}.hide-s{display:none}}
 </style>
 </head>
 <body class="out">
@@ -337,6 +379,7 @@ dialog{background:var(--card)}
   <div class="bar">
     <button class="pri" id="btnStart" data-i18n="Test starten">Test starten</button>
     <button id="btnAdd" data-i18n="Ergebnis eintragen">Ergebnis eintragen</button>
+    <button class="ghost" id="btnMarks" data-i18n="Merkliste">Merkliste</button>
     <button class="ghost" id="btnSettings" data-i18n="Einstellungen">Einstellungen</button>
     <button class="ghost" id="btnTheme" aria-label="Hell- oder Dunkelmodus"></button>
     <button class="ghost" id="btnInfo" aria-label="Neuigkeiten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg><i class="dot" hidden></i></button>
@@ -353,7 +396,7 @@ dialog{background:var(--card)}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, setDoc, deleteDoc, addDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, setDoc, deleteDoc, addDoc, onSnapshot, writeBatch, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyCI9uS4lMQf9IZrAaKLkGtSZCB3rxtzad0",authDomain:"atplq-tracker.firebaseapp.com",projectId:"atplq-tracker",storageBucket:"atplq-tracker.firebasestorage.app",messagingSenderId:"43232504592",appId:"1:43232504592:web:4b91296257be6633a5d395"};
 const fbApp=initializeApp(firebaseConfig); const auth=getAuth(fbApp); auth.languageCode="de"; let fs; try{ fs=initializeFirestore(fbApp,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})}); }catch(e){ fs=initializeFirestore(fbApp,{}); }
 if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
@@ -363,12 +406,14 @@ const DEFAULT_EXAMS=[{id:"pt4",name:"PT4",from:"2026-12-04",to:"2026-12-04"},{id
 let gate=null;
 const FOOT="Pools nach ATPLQ, EASA 2020, Filter „Only Real Exam Questions“ mit Germany, Austro Control und Spain. Farbe nach letztem Ergebnis: grün ab 75 %, gelb 65–74 %, rot unter 65 %. Privates Lernprojekt, nicht mit ATPLQ verbunden. Daten liegen bei Google Firebase (Frankfurt) und sind nur für dich sichtbar.";
 let lang=(()=>{try{const l=localStorage.getItem("atplq-lang");if(l==="en"||l==="de")return l}catch(e){}return "de"})();
-const EN={"Abbrechen": "Cancel", "Zieh die Fächer in die Prüfungstage und bring sie dort in die Reihenfolge, in der du sie schreibst. Was unten bleibt, ist noch offen.": "Drag the subjects into the exam days and put them in the order you'll sit them. Whatever stays below is still open.", "Fach hierher ziehen": "Drag a subject here", "Tipp: Am iPad Karte antippen und ziehen. Mit der Tastatur: Karte auswählen, dann ← → zwischen Tagen und ↑ ↓ für die Reihenfolge.": "Tip: on the iPad, touch a card and drag. With the keyboard: select a card, then ← → between days and ↑ ↓ for the order.", "Wähle für jeden Prüfungstag die Fächer aus. Ein Fach kann nur an einem Tag sein – was du nicht auswählst, bleibt offen.": "Pick the subjects for each exam day. A subject can only be on one day – anything you don't pick stays open.", "Tag {0}": "Day {0}", "Noch offen: {0}": "Still open: {0}", "Alle Fächer sind verteilt.": "All subjects are assigned.", "Fächer-Ranking": "Subject ranking", "nach Ø aller Tests · Linie = 75 %": "by Ø of all tests · line = 75 %", "{0} Test": "{0} test", "{0} Tests": "{0} tests", "Sobald du Tests abgeschlossen hast, siehst du hier deine stärksten und schwächsten Fächer.": "Once you have completed tests, you'll see your strongest and weakest subjects here.", "{0} Fach noch ohne Test": "{0} subject without a test yet", "{0} Fächer noch ohne Test": "{0} subjects without a test yet", "LBA-Prüfungsplan": "LBA exam plan", "Plan bearbeiten": "Edit plan", "Plan anlegen": "Create plan", "Trag in den Einstellungen unter „Termine“ deine LBA-Prüfung ein (Name mit „LBA“). Dann kannst du hier die Fächer auf die Prüfungstage verteilen.": "Add your LBA exam in Settings under “Exam dates” (name containing “LBA”). Then you can spread the subjects across the exam days here.", "Noch kein Plan – alle Fächer sind offen. Du kannst sie auf die {0} Prüfungstage verteilen, sobald du weißt, wann du was schreibst.": "No plan yet – all subjects are open. You can spread them across the {0} exam days once you know when you'll sit which.", "Noch kein Fach": "No subject yet", "{0} Fächer": "{0} subjects", "{0} Fach": "{0} subject", "Ø {0} %": "Ø {0} %", "Tag {0} · {1}": "Day {0} · {1}", "in {0} Tagen": "in {0} days", "heute": "today", "vorbei": "over", "Noch offen": "Still open", "noch keinem Tag zugeordnet": "not assigned to a day yet", "Ordne jedem Fach einen Prüfungstag zu – oder lass es offen, solange du es noch nicht weißt.": "Assign each subject to an exam day – or leave it open as long as you don't know yet.", "Alle offen": "All open", "Lernkalender": "Study calendar", "{0} Tests · {1} Fragen": "{0} tests · {1} questions", "{0} gestartet": "{0} started", "kein Eintrag": "no entry", "weniger": "less", "mehr Fragen": "more questions", "Lerntage diese Woche": "study days this week", "Fragen diese Woche": "questions this week", "Stunden diese Woche": "hours this week", "Tage Serie aktuell": "day streak now", "längste Serie": "longest streak", "Lerntage insgesamt": "study days in total", "Lernzeit pro Woche (Stunden, letzte 8 Wochen)": "Study time per week (hours, last 8 weeks)", "Gezählt wird der Tag, an dem ein Test abgeschlossen oder gestartet wurde. Ausschalten kannst du den Kalender in den Einstellungen unter „Anzeige“.": "A day counts when a test was completed or started on it. You can switch the calendar off in Settings under “Display”.", "Lernkalender auf der Startseite zeigen": "Show study calendar on the home page", "LBA-Prüfungsplan auf der Startseite zeigen": "Show LBA exam plan on the home page", "Feedback der Nutzer": "User feedback", "{0} offen · {1} insgesamt": "{0} open · {1} total", "Antwort an": "Reply to", "Wieder öffnen": "Reopen", "Erledigt": "Done", "Noch kein Feedback eingegangen.": "No feedback received yet.", "Dieses Feedback löschen?": "Delete this feedback?", "Entwickler": "Developer", "Feedback ansehen": "View feedback", "{0} neues Feedback": "{0} new feedback", "Fragen": "questions", "Nichts gefunden. Suche nach Nummer (z. B. 062-02) oder Begriff (z. B. VOR, Icing).": "Nothing found. Search by number (e.g. 062-02) or keyword (e.g. VOR, Icing).", "Pool suchen … z. B. VOR, 062-02": "Search pools … e.g. VOR, 062-02", "Pool suchen": "Search pools", "Wiederholen": "Repeat", "Letztes Ergebnis unter 75 %": "Latest result below 75 %", "Alles im grünen Bereich – kein Pool unter 75 %.": "All good – no pool below 75 %.", "Hilfe": "Help", "Kurzanleitung ansehen": "Show quick guide", "Feedback senden": "Send feedback", "Fehler gefunden oder eine Idee? Schreib kurz, was dir auffällt – es landet direkt beim Entwickler.": "Found a bug or have an idea? Write a quick note – it goes straight to the developer.", "Art": "Type", "Fehler": "Bug", "Wunsch / Idee": "Request / idea", "Sonstiges": "Other", "Nachricht": "Message", "Meine E-Mail-Adresse für Rückfragen mitschicken": "Include my email address for follow-up questions", "Senden": "Send", "Bitte schreib ein paar Worte.": "Please write a few words.", "Danke für dein Feedback!": "Thanks for your feedback!", "Deine Nachricht ist angekommen.": "Your message has arrived.", "Senden fehlgeschlagen: ": "Sending failed: ", "Überspringen": "Skip", "Weiter": "Next", "Los geht's": "Let's go", "Schritt {0} von {1}": "Step {0} of {1}", "Willkommen beim ATPLQ Tracker": "Welcome to ATPLQ Tracker", "Hier hältst du fest, welche ATPLQ-Pools du schon geklickt hast und wie gut du warst.": "Here you keep track of which ATPLQ pools you have already clicked and how well you did.", "Alle Fächer, Kapitel und Unterthemen sind schon drin – genau wie in ATPLQ (EASA 2020, Real Exam Questions: Germany, Austro Control, Spain).": "All subjects, chapters and subtopics are already included – just like in ATPLQ (EASA 2020, Real Exam Questions: Germany, Austro Control, Spain).", "Einen Test eintragen": "Logging a test", "Klick auf „Test starten“, wähle Fach, Umfang und Pool. Mit dem Schieberegler legst du die Anzahl der Fragen fest.": "Click “Start test”, choose subject, scope and pool. Use the slider to set the number of questions.", "Der Test steht dann unter „In Arbeit“. Wenn du in ATPLQ fertig bist: „Abschließen“ und richtig/gesamt eintragen.": "The test then appears under “In progress”. When you're done in ATPLQ: “Complete” and enter correct/total.", "Ältere Ergebnisse trägst du mit „Ergebnis eintragen“ nach.": "Add older results with “Add result”.", "Deinen Fortschritt lesen": "Reading your progress", "Jede Fachkachel zeigt einen Ring (wie viel abgedeckt ist) und Kästchen pro Kapitel.": "Each subject tile shows a ring (how much is covered) and a box per chapter.", "Farbe nach dem letzten Ergebnis: grün ab 75 %, gelb 65–74 %, rot darunter.": "Colour by the latest result: green from 75 %, yellow 65–74 %, red below.", "Ein Klick auf ein Fach zeigt alle Kapitel, Unterthemen, Notizen und den Verlauf.": "Clicking a subject shows all chapters, subtopics, notes and the history.", "Suchen und Wiederholen": "Search and repeat", "Oben im Suchfeld findest du jeden Pool per Nummer oder Begriff, z. B. „VOR“ oder „062-02“.": "Use the search field at the top to find any pool by number or keyword, e.g. “VOR” or “062-02”.", "„Wiederholen“ auf der Startseite sammelt alle Pools, deren letztes Ergebnis unter 75 % liegt.": "“Repeat” on the home page collects all pools whose latest result is below 75 %.", "Einstellungen und Neuigkeiten": "Settings and what's new", "In den Einstellungen: Sprache, Prüfungstermine, Backup und Feedback.": "In Settings: language, exam dates, backup and feedback.", "Das „i“ oben zeigt alle Neuerungen der App. Diese Anleitung findest du jederzeit wieder in den Einstellungen.": "The “i” at the top shows everything new in the app. You can find this guide again in Settings at any time.", "Offline – Änderungen werden gespeichert und später synchronisiert": "Offline – changes are saved and synced later", "#abort": "Abort", "Abgebrochen": "Aborted", "Abgeschlossen": "Completed", "Abmelden": "Sign out", "Abschließen": "Complete", "Alle Fächer": "All subjects", "Alle Tests in {0}": "All tests in {0}", "Als abgebrochen markieren": "Mark as aborted", "Angemeldet als": "Signed in as", "Anmelden": "Sign in", "Anmelden oder registrieren": "Sign in or register", "Anzahl Fragen": "Number of questions", "Ausblenden": "Hide", "Backup einspielen": "Restore backup", "Backup vom {0} einspielen? Alle aktuellen Einträge werden ersetzt ({1} Tests im Backup).": "Restore the backup from {0}? All current entries will be replaced ({1} tests in the backup).", "Bearbeiten": "Edit", "Bearbeiten beenden": "Done editing", "Beendet am": "Finished on", "Begonnen am": "Started on", "Bestanden – {0} %": "Passed – {0} %", "Bestehensgrenze 75 %": "Pass mark 75 %", "Bis": "To", "Bitte Richtig und Fragen gesamt prüfen (Richtig darf nicht größer als gesamt sein).": "Please check correct and total questions (correct can't be more than total).", "Bitte anmelden": "Please sign in", "Bitte ein Passwort eingeben.": "Please enter a password.", "Bitte eine gültige E-Mail-Adresse eingeben.": "Please enter a valid email address.", "Bitte einen Namen angeben.": "Please enter a name.", "Das Enddatum liegt vor dem Startdatum.": "The end date is before the start date.", "Das Passwort muss mindestens 6 Zeichen haben.": "The password needs at least 6 characters.", "Das hat nicht geklappt ({0}).": "That didn't work ({0}).", "Das ist kein Backup des ATPLQ Trackers.": "This is not an ATPLQ Tracker backup.", "Datei konnte nicht gelesen werden.": "The file could not be read.", "Daten exportieren": "Export data", "Datenschutz: Gespeichert werden deine E-Mail-Adresse und die Ergebnisse, die du einträgst – bei Google Firebase, Serverstandort Frankfurt. Nur du kannst deine Daten sehen. Unter „Einstellungen“ kannst du dein Konto samt allen Daten jederzeit löschen. Privates, nicht-kommerzielles Projekt.": "Privacy: we store your email address and the results you enter – with Google Firebase, servers in Frankfurt. Only you can see your data. You can delete your account and all data at any time under “Settings”. Private, non-commercial project.", "Datum": "Date", "Deine Daten sind gelöscht. Zum Löschen des Kontos selbst bitte einmal ab- und wieder anmelden und es dann erneut versuchen.": "Your data has been deleted. To delete the account itself, please sign out, sign in again and try once more.", "Die Passwörter stimmen nicht überein.": "The passwords don't match.", "Die Synchronisierung ist in dieser Ansicht nicht verfügbar. Einträge werden nur in diesem Browser gespeichert. Öffne die App über claude.ai, damit Laptop und iPad denselben Stand haben.": "Sync isn't available in this view. Entries are only saved in this browser. Open the app via claude.ai so your laptop and iPad stay in sync.", "Diese Nummer gibt es schon.": "This number already exists.", "Diesen Test wirklich löschen?": "Really delete this test?", "Download nicht möglich – Text kopieren und als {0} speichern:": "Download not possible – copy the text and save it as {0}:", "Dunkel": "Dark", "E-Mail": "Email", "E-Mail oder Passwort ist falsch.": "Email or password is incorrect.", "Einspielen": "Restore", "Einstellungen": "Settings", "Endgültig löschen": "Delete permanently", "Entfernen": "Remove", "Ergebnis": "Result", "Ergebnis eintragen": "Add result", "Ergebnisse im Zeitverlauf": "Results over time", "Fach": "Subject", "Falls ein Konto existiert, kommt gleich eine E-Mail zum Zurücksetzen.": "If an account exists, you'll receive a reset email shortly.", "Fehler beim Laden: ": "Error while loading: ", "Fehler: ": "Error: ", "Fragen gesamt": "Total questions", "Fächer": "Subjects", "Gib zuerst deine E-Mail-Adresse ein.": "Enter your email address first.", "Hell": "Light", "Hell- oder Dunkelmodus": "Light or dark mode", "Hinweis": "Note", "In Arbeit": "In progress", "Kapitel bearbeiten": "Edit chapter", "Kapitel hinzufügen": "Add chapter", "Kapitel komplett": "chapters complete", "Keine Internetverbindung.": "No internet connection.", "Konto": "Account", "Konto erstellen": "Create account", "Konto und alle Daten löschen": "Delete account and all data", "Konto und alle eingetragenen Tests endgültig löschen? Das lässt sich nicht rückgängig machen.": "Permanently delete your account and all entered tests? This can't be undone.", "Kopieren": "Copy", "Lade Daten …": "Loading data …", "Löschen": "Delete", "Melde dich an, um deinen Fortschritt zu sehen.": "Sign in to see your progress.", "Minuten": "Minutes", "Mit deinem Konto ist dein Fortschritt auf Laptop, iPad und Handy derselbe.": "With an account, your progress is the same on laptop, iPad and phone.", "Mit dieser E-Mail gibt es schon ein Konto – bitte anmelden.": "An account with this email already exists – please sign in.", "Modus": "Mode", "Name": "Name", "Name, erster und letzter Tag. Vergangene Termine verschwinden automatisch aus dem Countdown.": "Name, first and last day. Past dates disappear from the countdown automatically.", "Neues Konto": "New account", "Noch keine Einträge.": "No entries yet.", "Noch keine abgeschlossenen Tests in diesem Modus.": "No completed tests in this mode yet.", "Notiz": "Note", "Notiz löschen": "Delete note", "Notiz zu {0}": "Note on {0}", "Nummer": "Number", "Nummer im Format {0} angeben.": "Enter the number in the format {0}.", "Nur in diesem Browser gespeichert": "Saved in this browser only", "Passwort": "Password", "Passwort vergessen?": "Forgot password?", "Passwort wiederholen": "Repeat password", "Pool bearbeiten": "Edit pool", "Pools bearbeiten": "Edit pools", "Pools nach ATPLQ, EASA 2020, Filter „Only Real Exam Questions“ mit Germany, Austro Control und Spain. Farbe nach letztem Ergebnis: grün ab 75 %, gelb 65–74 %, rot unter 65 %.": "Pools as in ATPLQ, EASA 2020, filter “Only Real Exam Questions” with Germany, Austro Control and Spain. Colour by latest result: green from 75 %, yellow 65–74 %, red below 65 %.", "Pools nach ATPLQ, EASA 2020, Filter „Only Real Exam Questions“ mit Germany, Austro Control und Spain. Farbe nach letztem Ergebnis: grün ab 75 %, gelb 65–74 %, rot unter 65 %. Privates Lernprojekt, nicht mit ATPLQ verbunden. Daten liegen bei Google Firebase (Frankfurt) und sind nur für dich sichtbar.": "Pools as in ATPLQ, EASA 2020, filter “Only Real Exam Questions” with Germany, Austro Control and Spain. Colour by latest result: green from 75 %, yellow 65–74 %, red below 65 %. Private study project, not affiliated with ATPLQ. Data is stored with Google Firebase (Frankfurt) and visible only to you.", "Richtig": "Correct", "Schließen": "Close", "Server antwortet noch nicht – Daten evtl. nicht aktuell.": "Server not responding yet – data may be out of date.", "Speicher antwortet noch nicht – Daten evtl. nicht aktuell.": "Storage not responding yet – data may be out of date.", "Speichern": "Save", "Speichern fehlgeschlagen: ": "Saving failed: ", "Sprache": "Language", "Stunden Lernzeit": "hours of study", "Synchronisiert auf allen Geräten": "Synced across all devices", "Synchronisiert über deinen Claude-Account": "Synced via your Claude account", "Termin": "Date", "Termin entfernen": "Remove date", "Termine": "Exam dates", "Test bearbeiten": "Edit test", "Test für {0}": "Test for {0}", "Test gestartet": "Test started", "Test starten": "Start test", "Test {0} als abgebrochen markieren?": "Mark test {0} as aborted?", "Tests abgeschlossen": "tests completed", "Umfang": "Scope", "Unterthema bearbeiten": "Edit subtopic", "Unterthema hinzufügen": "Add subtopic", "Unterthemen ein- oder ausblenden": "Show or hide subtopics", "Verlauf": "History", "Verlauf aller Tests": "History of all tests", "Von": "From", "Willkommen zurück": "Welcome back", "Zeit": "Time", "Zeit Stunden": "Time hours", "Zu dieser E-Mail gibt es kein Konto.": "There is no account for this email.", "Zu viele Versuche. Bitte kurz warten.": "Too many attempts. Please wait a moment.", "Zuletzt abgeschlossen": "Recently completed", "Zurück": "Back", "ab 75 %": "from 75 %", "abgebrochen": "aborted", "der Themen abgedeckt": "of topics covered", "ganzes Fach": "whole subject", "Ganzes Fach": "Whole subject", "Kapitel": "Chapter", "Unterthema": "Subtopic", "in Arbeit": "in progress", "letztes Ergebnis": "latest result", "läuft": "now", "morgen": "tomorrow", "noch kein Test": "no test yet", "noch offen": "not yet done", "offen": "open", "seit {0} ({1} Tage)": "since {0} ({1} days)", "unter 65 %": "below 65 %", "z. B. Formel für Convergency merken, typische Fallen …": "e.g. remember the convergency formula, typical traps …", "zuletzt": "latest", "{0} % – knapp daneben": "{0} % – just missed", "{0} % – unter 75 %": "{0} % – below 75 %", "{0} Prozent abgedeckt": "{0} percent covered", "{0} Tage": "{0} days", "{0} Tests aus dem Backup übernommen.": "{0} tests restored from the backup.", "{0} steht jetzt unter „In Arbeit“": "{0} is now under “In progress”", "{0} · noch {1} Richtige bis 75 %": "{0} · {1} more correct needed for 75 %", "{0} · {1}/{2} richtig": "{0} · {1}/{2} correct", "Ø Study (alle Fragen)": "Ø Study (all questions)", "Ø Exam (alle Fragen)": "Ø Exam (all questions)", "Ø aller Tests": "Ø of all tests", "Fragen beantwortet": "questions answered", "Fragen gesehen": "questions seen", "Neuigkeiten": "What's new", "Was bedeutet Umfang?": "What does scope mean?", "ein ganzes Kapitel, z. B. 081-01 Subsonic Aerodynamics. Alle Unterthemen darin zählen danach als abgedeckt. Das ist der Normalfall.": "a whole chapter, e.g. 081-01 Subsonic Aerodynamics. All its subtopics then count as covered. This is the usual case.", "nur ein einzelnes Unterthema, z. B. 022-02-01 Pressure measurement. Das Kapitel gilt erst als erledigt, wenn alle seine Unterthemen geklickt sind.": "just a single subtopic, e.g. 022-02-01 Pressure measurement. The chapter only counts as done once all its subtopics have been clicked.", "das komplette Fach, z. B. für eine Prüfungssimulation im Exam-Modus. Alle Kapitel des Fachs zählen danach als abgedeckt.": "the complete subject, e.g. for an exam simulation in Exam mode. All chapters of the subject then count as covered.", "von {0}": "of {0}", "Alle Fragen – der Pool zählt danach als abgedeckt.": "All questions – the pool will count as covered.", "Teil des Pools – zählt für Ergebnisse und Verlauf, deckt den Pool aber nicht ab.": "Part of the pool – counts for results and history but doesn't cover the pool.", "Mit dem Schieberegler wählst du bei jedem Umfang, wie viele Fragen du klickst. Nur wenn du alle Fragen des Pools klickst, zählt er als abgedeckt.": "For every scope, the slider lets you choose how many questions you click. A pool only counts as covered if you click all its questions.", "Version {0}": "Version {0}", "neu": "new", "Anzeige": "Display", "Fragen zählen": "Count questions", "Startseite zählt jeden Pool nur einmal – wiederholte Tests werden nicht doppelt gezählt (wie „Questions seen“ bei ATPLQ).": "The home page counts each pool only once – repeated tests aren't counted twice (like “Questions seen” in ATPLQ).", "Startseite zählt alle Fragen aller abgeschlossenen Tests – auch Wiederholungen.": "The home page counts all questions of all completed tests – including repeats."};
+const EN={"Abbrechen": "Cancel", "Zieh die Fächer in die Prüfungstage und bring sie dort in die Reihenfolge, in der du sie schreibst. Was unten bleibt, ist noch offen.": "Drag the subjects into the exam days and put them in the order you'll sit them. Whatever stays below is still open.", "Fach hierher ziehen": "Drag a subject here", "Tipp: Am iPad Karte antippen und ziehen. Mit der Tastatur: Karte auswählen, dann ← → zwischen Tagen und ↑ ↓ für die Reihenfolge.": "Tip: on the iPad, touch a card and drag. With the keyboard: select a card, then ← → between days and ↑ ↓ for the order.", "Wähle für jeden Prüfungstag die Fächer aus. Ein Fach kann nur an einem Tag sein – was du nicht auswählst, bleibt offen.": "Pick the subjects for each exam day. A subject can only be on one day – anything you don't pick stays open.", "Tag {0}": "Day {0}", "Noch offen: {0}": "Still open: {0}", "Alle Fächer sind verteilt.": "All subjects are assigned.", "Fächer-Ranking": "Subject ranking", "nach Ø aller Tests · Linie = 75 %": "by Ø of all tests · line = 75 %", "{0} Test": "{0} test", "{0} Tests": "{0} tests", "Sobald du Tests abgeschlossen hast, siehst du hier deine stärksten und schwächsten Fächer.": "Once you have completed tests, you'll see your strongest and weakest subjects here.", "{0} Fach noch ohne Test": "{0} subject without a test yet", "{0} Fächer noch ohne Test": "{0} subjects without a test yet", "LBA-Prüfungsplan": "LBA exam plan", "Plan bearbeiten": "Edit plan", "Plan anlegen": "Create plan", "Trag in den Einstellungen unter „Termine“ deine LBA-Prüfung ein (Name mit „LBA“). Dann kannst du hier die Fächer auf die Prüfungstage verteilen.": "Add your LBA exam in Settings under “Exam dates” (name containing “LBA”). Then you can spread the subjects across the exam days here.", "Noch kein Plan – alle Fächer sind offen. Du kannst sie auf die {0} Prüfungstage verteilen, sobald du weißt, wann du was schreibst.": "No plan yet – all subjects are open. You can spread them across the {0} exam days once you know when you'll sit which.", "Noch kein Fach": "No subject yet", "{0} Fächer": "{0} subjects", "{0} Fach": "{0} subject", "Ø {0} %": "Ø {0} %", "Tag {0} · {1}": "Day {0} · {1}", "in {0} Tagen": "in {0} days", "heute": "today", "vorbei": "over", "Noch offen": "Still open", "noch keinem Tag zugeordnet": "not assigned to a day yet", "Ordne jedem Fach einen Prüfungstag zu – oder lass es offen, solange du es noch nicht weißt.": "Assign each subject to an exam day – or leave it open as long as you don't know yet.", "Alle offen": "All open", "Lernkalender": "Study calendar", "{0} Tests · {1} Fragen": "{0} tests · {1} questions", "{0} gestartet": "{0} started", "kein Eintrag": "no entry", "weniger": "less", "mehr Fragen": "more questions", "Lerntage diese Woche": "study days this week", "Fragen diese Woche": "questions this week", "Stunden diese Woche": "hours this week", "Tage Serie aktuell": "day streak now", "längste Serie": "longest streak", "Lerntage insgesamt": "study days in total", "Lernzeit pro Woche (Stunden, letzte 8 Wochen)": "Study time per week (hours, last 8 weeks)", "Gezählt wird der Tag, an dem ein Test abgeschlossen oder gestartet wurde. Ausschalten kannst du den Kalender in den Einstellungen unter „Anzeige“.": "A day counts when a test was completed or started on it. You can switch the calendar off in Settings under “Display”.", "Lernkalender auf der Startseite zeigen": "Show study calendar on the home page", "LBA-Prüfungsplan auf der Startseite zeigen": "Show LBA exam plan on the home page", "Feedback der Nutzer": "User feedback", "{0} offen · {1} insgesamt": "{0} open · {1} total", "Antwort an": "Reply to", "Wieder öffnen": "Reopen", "Erledigt": "Done", "Noch kein Feedback eingegangen.": "No feedback received yet.", "Dieses Feedback löschen?": "Delete this feedback?", "Entwickler": "Developer", "Feedback ansehen": "View feedback", "{0} neues Feedback": "{0} new feedback", "Fragen": "questions", "Nichts gefunden. Suche nach Nummer (z. B. 062-02) oder Begriff (z. B. VOR, Icing).": "Nothing found. Search by number (e.g. 062-02) or keyword (e.g. VOR, Icing).", "Pool suchen … z. B. VOR, 062-02": "Search pools … e.g. VOR, 062-02", "Pool suchen": "Search pools", "Wiederholen": "Repeat", "Letztes Ergebnis unter 75 %": "Latest result below 75 %", "Alles im grünen Bereich – kein Pool unter 75 %.": "All good – no pool below 75 %.", "Hilfe": "Help", "Kurzanleitung ansehen": "Show quick guide", "Feedback senden": "Send feedback", "Fehler gefunden oder eine Idee? Schreib kurz, was dir auffällt – es landet direkt beim Entwickler.": "Found a bug or have an idea? Write a quick note – it goes straight to the developer.", "Art": "Type", "Fehler": "Bug", "Wunsch / Idee": "Request / idea", "Sonstiges": "Other", "Nachricht": "Message", "Meine E-Mail-Adresse für Rückfragen mitschicken": "Include my email address for follow-up questions", "Senden": "Send", "Bitte schreib ein paar Worte.": "Please write a few words.", "Danke für dein Feedback!": "Thanks for your feedback!", "Deine Nachricht ist angekommen.": "Your message has arrived.", "Senden fehlgeschlagen: ": "Sending failed: ", "Überspringen": "Skip", "Weiter": "Next", "Los geht's": "Let's go", "Schritt {0} von {1}": "Step {0} of {1}", "Willkommen beim ATPLQ Tracker": "Welcome to ATPLQ Tracker", "Hier hältst du fest, welche ATPLQ-Pools du schon geklickt hast und wie gut du warst.": "Here you keep track of which ATPLQ pools you have already clicked and how well you did.", "Alle Fächer, Kapitel und Unterthemen sind schon drin – genau wie in ATPLQ (EASA 2020, Real Exam Questions: Germany, Austro Control, Spain).": "All subjects, chapters and subtopics are already included – just like in ATPLQ (EASA 2020, Real Exam Questions: Germany, Austro Control, Spain).", "Einen Test eintragen": "Logging a test", "Klick auf „Test starten“, wähle Fach, Umfang und Pool. Mit dem Schieberegler legst du die Anzahl der Fragen fest.": "Click “Start test”, choose subject, scope and pool. Use the slider to set the number of questions.", "Der Test steht dann unter „In Arbeit“. Wenn du in ATPLQ fertig bist: „Abschließen“ und richtig/gesamt eintragen.": "The test then appears under “In progress”. When you're done in ATPLQ: “Complete” and enter correct/total.", "Ältere Ergebnisse trägst du mit „Ergebnis eintragen“ nach.": "Add older results with “Add result”.", "Deinen Fortschritt lesen": "Reading your progress", "Jede Fachkachel zeigt einen Ring (wie viel abgedeckt ist) und Kästchen pro Kapitel.": "Each subject tile shows a ring (how much is covered) and a box per chapter.", "Farbe nach dem letzten Ergebnis: grün ab 75 %, gelb 65–74 %, rot darunter.": "Colour by the latest result: green from 75 %, yellow 65–74 %, red below.", "Ein Klick auf ein Fach zeigt alle Kapitel, Unterthemen, Notizen und den Verlauf.": "Clicking a subject shows all chapters, subtopics, notes and the history.", "Suchen und Wiederholen": "Search and repeat", "Oben im Suchfeld findest du jeden Pool per Nummer oder Begriff, z. B. „VOR“ oder „062-02“.": "Use the search field at the top to find any pool by number or keyword, e.g. “VOR” or “062-02”.", "„Wiederholen“ auf der Startseite sammelt alle Pools, deren letztes Ergebnis unter 75 % liegt.": "“Repeat” on the home page collects all pools whose latest result is below 75 %.", "Einstellungen und Neuigkeiten": "Settings and what's new", "In den Einstellungen: Sprache, Prüfungstermine, Backup und Feedback.": "In Settings: language, exam dates, backup and feedback.", "Das „i“ oben zeigt alle Neuerungen der App. Diese Anleitung findest du jederzeit wieder in den Einstellungen.": "The “i” at the top shows everything new in the app. You can find this guide again in Settings at any time.", "Offline – Änderungen werden gespeichert und später synchronisiert": "Offline – changes are saved and synced later", "#abort": "Abort", "Abgebrochen": "Aborted", "Abgeschlossen": "Completed", "Abmelden": "Sign out", "Abschließen": "Complete", "Alle Fächer": "All subjects", "Alle Tests in {0}": "All tests in {0}", "Als abgebrochen markieren": "Mark as aborted", "Angemeldet als": "Signed in as", "Anmelden": "Sign in", "Anmelden oder registrieren": "Sign in or register", "Anzahl Fragen": "Number of questions", "Ausblenden": "Hide", "Backup einspielen": "Restore backup", "Backup vom {0} einspielen? Alle aktuellen Einträge werden ersetzt ({1} Tests im Backup).": "Restore the backup from {0}? All current entries will be replaced ({1} tests in the backup).", "Bearbeiten": "Edit", "Bearbeiten beenden": "Done editing", "Beendet am": "Finished on", "Begonnen am": "Started on", "Bestanden – {0} %": "Passed – {0} %", "Bestehensgrenze 75 %": "Pass mark 75 %", "Bis": "To", "Bitte Richtig und Fragen gesamt prüfen (Richtig darf nicht größer als gesamt sein).": "Please check correct and total questions (correct can't be more than total).", "Bitte anmelden": "Please sign in", "Bitte ein Passwort eingeben.": "Please enter a password.", "Bitte eine gültige E-Mail-Adresse eingeben.": "Please enter a valid email address.", "Bitte einen Namen angeben.": "Please enter a name.", "Das Enddatum liegt vor dem Startdatum.": "The end date is before the start date.", "Das Passwort muss mindestens 6 Zeichen haben.": "The password needs at least 6 characters.", "Das hat nicht geklappt ({0}).": "That didn't work ({0}).", "Das ist kein Backup des ATPLQ Trackers.": "This is not an ATPLQ Tracker backup.", "Datei konnte nicht gelesen werden.": "The file could not be read.", "Daten exportieren": "Export data", "Datenschutz: Gespeichert werden deine E-Mail-Adresse und die Ergebnisse, die du einträgst – bei Google Firebase, Serverstandort Frankfurt. Nur du kannst deine Daten sehen. Unter „Einstellungen“ kannst du dein Konto samt allen Daten jederzeit löschen. Privates, nicht-kommerzielles Projekt.": "Privacy: we store your email address and the results you enter – with Google Firebase, servers in Frankfurt. Only you can see your data. You can delete your account and all data at any time under “Settings”. Private, non-commercial project.", "Datum": "Date", "Deine Daten sind gelöscht. Zum Löschen des Kontos selbst bitte einmal ab- und wieder anmelden und es dann erneut versuchen.": "Your data has been deleted. To delete the account itself, please sign out, sign in again and try once more.", "Die Passwörter stimmen nicht überein.": "The passwords don't match.", "Die Synchronisierung ist in dieser Ansicht nicht verfügbar. Einträge werden nur in diesem Browser gespeichert. Öffne die App über claude.ai, damit Laptop und iPad denselben Stand haben.": "Sync isn't available in this view. Entries are only saved in this browser. Open the app via claude.ai so your laptop and iPad stay in sync.", "Diese Nummer gibt es schon.": "This number already exists.", "Diesen Test wirklich löschen?": "Really delete this test?", "Download nicht möglich – Text kopieren und als {0} speichern:": "Download not possible – copy the text and save it as {0}:", "Dunkel": "Dark", "E-Mail": "Email", "E-Mail oder Passwort ist falsch.": "Email or password is incorrect.", "Einspielen": "Restore", "Einstellungen": "Settings", "Endgültig löschen": "Delete permanently", "Entfernen": "Remove", "Ergebnis": "Result", "Ergebnis eintragen": "Add result", "Ergebnisse im Zeitverlauf": "Results over time", "Fach": "Subject", "Falls ein Konto existiert, kommt gleich eine E-Mail zum Zurücksetzen.": "If an account exists, you'll receive a reset email shortly.", "Fehler beim Laden: ": "Error while loading: ", "Fehler: ": "Error: ", "Fragen gesamt": "Total questions", "Fächer": "Subjects", "Gib zuerst deine E-Mail-Adresse ein.": "Enter your email address first.", "Hell": "Light", "Hell- oder Dunkelmodus": "Light or dark mode", "Hinweis": "Note", "In Arbeit": "In progress", "Kapitel bearbeiten": "Edit chapter", "Kapitel hinzufügen": "Add chapter", "Kapitel komplett": "chapters complete", "Keine Internetverbindung.": "No internet connection.", "Konto": "Account", "Konto erstellen": "Create account", "Konto und alle Daten löschen": "Delete account and all data", "Konto und alle eingetragenen Tests endgültig löschen? Das lässt sich nicht rückgängig machen.": "Permanently delete your account and all entered tests? This can't be undone.", "Kopieren": "Copy", "Lade Daten …": "Loading data …", "Löschen": "Delete", "Melde dich an, um deinen Fortschritt zu sehen.": "Sign in to see your progress.", "Minuten": "Minutes", "Mit deinem Konto ist dein Fortschritt auf Laptop, iPad und Handy derselbe.": "With an account, your progress is the same on laptop, iPad and phone.", "Mit dieser E-Mail gibt es schon ein Konto – bitte anmelden.": "An account with this email already exists – please sign in.", "Modus": "Mode", "Name": "Name", "Name, erster und letzter Tag. Vergangene Termine verschwinden automatisch aus dem Countdown.": "Name, first and last day. Past dates disappear from the countdown automatically.", "Neues Konto": "New account", "Noch keine Einträge.": "No entries yet.", "Noch keine abgeschlossenen Tests in diesem Modus.": "No completed tests in this mode yet.", "Notiz": "Note", "Notiz löschen": "Delete note", "Notiz zu {0}": "Note on {0}", "Nummer": "Number", "Nummer im Format {0} angeben.": "Enter the number in the format {0}.", "Nur in diesem Browser gespeichert": "Saved in this browser only", "Passwort": "Password", "Passwort vergessen?": "Forgot password?", "Passwort wiederholen": "Repeat password", "Pool bearbeiten": "Edit pool", "Pools bearbeiten": "Edit pools", "Pools nach ATPLQ, EASA 2020, Filter „Only Real Exam Questions“ mit Germany, Austro Control und Spain. Farbe nach letztem Ergebnis: grün ab 75 %, gelb 65–74 %, rot unter 65 %.": "Pools as in ATPLQ, EASA 2020, filter “Only Real Exam Questions” with Germany, Austro Control and Spain. Colour by latest result: green from 75 %, yellow 65–74 %, red below 65 %.", "Pools nach ATPLQ, EASA 2020, Filter „Only Real Exam Questions“ mit Germany, Austro Control und Spain. Farbe nach letztem Ergebnis: grün ab 75 %, gelb 65–74 %, rot unter 65 %. Privates Lernprojekt, nicht mit ATPLQ verbunden. Daten liegen bei Google Firebase (Frankfurt) und sind nur für dich sichtbar.": "Pools as in ATPLQ, EASA 2020, filter “Only Real Exam Questions” with Germany, Austro Control and Spain. Colour by latest result: green from 75 %, yellow 65–74 %, red below 65 %. Private study project, not affiliated with ATPLQ. Data is stored with Google Firebase (Frankfurt) and visible only to you.", "Richtig": "Correct", "Schließen": "Close", "Server antwortet noch nicht – Daten evtl. nicht aktuell.": "Server not responding yet – data may be out of date.", "Speicher antwortet noch nicht – Daten evtl. nicht aktuell.": "Storage not responding yet – data may be out of date.", "Speichern": "Save", "Speichern fehlgeschlagen: ": "Saving failed: ", "Sprache": "Language", "Stunden Lernzeit": "hours of study", "Synchronisiert auf allen Geräten": "Synced across all devices", "Synchronisiert über deinen Claude-Account": "Synced via your Claude account", "Termin": "Date", "Termin entfernen": "Remove date", "Termine": "Exam dates", "Test bearbeiten": "Edit test", "Test für {0}": "Test for {0}", "Test gestartet": "Test started", "Test starten": "Start test", "Test {0} als abgebrochen markieren?": "Mark test {0} as aborted?", "Tests abgeschlossen": "tests completed", "Umfang": "Scope", "Unterthema bearbeiten": "Edit subtopic", "Unterthema hinzufügen": "Add subtopic", "Unterthemen ein- oder ausblenden": "Show or hide subtopics", "Verlauf": "History", "Verlauf aller Tests": "History of all tests", "Von": "From", "Willkommen zurück": "Welcome back", "Zeit": "Time", "Zeit Stunden": "Time hours", "Zu dieser E-Mail gibt es kein Konto.": "There is no account for this email.", "Zu viele Versuche. Bitte kurz warten.": "Too many attempts. Please wait a moment.", "Zuletzt abgeschlossen": "Recently completed", "Zurück": "Back", "ab 75 %": "from 75 %", "abgebrochen": "aborted", "der Themen abgedeckt": "of topics covered", "ganzes Fach": "whole subject", "Ganzes Fach": "Whole subject", "Kapitel": "Chapter", "Unterthema": "Subtopic", "in Arbeit": "in progress", "letztes Ergebnis": "latest result", "läuft": "now", "morgen": "tomorrow", "noch kein Test": "no test yet", "noch offen": "not yet done", "offen": "open", "seit {0} ({1} Tage)": "since {0} ({1} days)", "unter 65 %": "below 65 %", "z. B. Formel für Convergency merken, typische Fallen …": "e.g. remember the convergency formula, typical traps …", "zuletzt": "latest", "{0} % – knapp daneben": "{0} % – just missed", "{0} % – unter 75 %": "{0} % – below 75 %", "{0} Prozent abgedeckt": "{0} percent covered", "{0} Tage": "{0} days", "{0} Tests aus dem Backup übernommen.": "{0} tests restored from the backup.", "{0} steht jetzt unter „In Arbeit“": "{0} is now under “In progress”", "{0} · noch {1} Richtige bis 75 %": "{0} · {1} more correct needed for 75 %", "{0} · {1}/{2} richtig": "{0} · {1}/{2} correct", "Ø Study (alle Fragen)": "Ø Study (all questions)", "Ø Exam (alle Fragen)": "Ø Exam (all questions)", "Ø aller Tests": "Ø of all tests", "Fragen beantwortet": "questions answered", "Fragen gesehen": "questions seen", "Neuigkeiten": "What's new", "Was bedeutet Umfang?": "What does scope mean?", "ein ganzes Kapitel, z. B. 081-01 Subsonic Aerodynamics. Alle Unterthemen darin zählen danach als abgedeckt. Das ist der Normalfall.": "a whole chapter, e.g. 081-01 Subsonic Aerodynamics. All its subtopics then count as covered. This is the usual case.", "nur ein einzelnes Unterthema, z. B. 022-02-01 Pressure measurement. Das Kapitel gilt erst als erledigt, wenn alle seine Unterthemen geklickt sind.": "just a single subtopic, e.g. 022-02-01 Pressure measurement. The chapter only counts as done once all its subtopics have been clicked.", "das komplette Fach, z. B. für eine Prüfungssimulation im Exam-Modus. Alle Kapitel des Fachs zählen danach als abgedeckt.": "the complete subject, e.g. for an exam simulation in Exam mode. All chapters of the subject then count as covered.", "von {0}": "of {0}", "Alle Fragen – der Pool zählt danach als abgedeckt.": "All questions – the pool will count as covered.", "Teil des Pools – zählt für Ergebnisse und Verlauf, deckt den Pool aber nicht ab.": "Part of the pool – counts for results and history but doesn't cover the pool.", "Mit dem Schieberegler wählst du bei jedem Umfang, wie viele Fragen du klickst. Nur wenn du alle Fragen des Pools klickst, zählt er als abgedeckt.": "For every scope, the slider lets you choose how many questions you click. A pool only counts as covered if you click all its questions.", "Version {0}": "Version {0}", "neu": "new", "Anzeige": "Display", "Fragen zählen": "Count questions", "Startseite zählt jeden Pool nur einmal – wiederholte Tests werden nicht doppelt gezählt (wie „Questions seen“ bei ATPLQ).": "The home page counts each pool only once – repeated tests aren't counted twice (like “Questions seen” in ATPLQ).", "Startseite zählt alle Fragen aller abgeschlossenen Tests – auch Wiederholungen.": "The home page counts all questions of all completed tests – including repeats.", "Merkliste": "Bookmarks", "{0} offene Merkfragen": "{0} open bookmarks", "1 offene Merkfrage": "1 open bookmark", "Pool oder Frage suchen … z. B. VOR, 062-02, 614564": "Search pools or questions … e.g. VOR, 062-02, 614564", "Pool oder Frage suchen": "Search pools or questions", "Die Merkliste sammelt knifflige Fragen per Nummer oder Screenshot. Der Lern-Assistent schlägt vor, welche Kapitel du als Nächstes klicken solltest.": "Bookmarks collect tricky questions by number or screenshot. The study assistant suggests which chapters to click next.", "sitzt": "got it", "{0} Punkte besser als der Versuch davor ({1})": "{0} points better than the attempt before ({1})", "{0} Punkte schlechter als der Versuch davor ({1})": "{0} points worse than the attempt before ({1})", "Fragen für die Merkliste": "Questions for your bookmarks", "optional – Fragennummer und/oder Screenshot": "optional – question number and/or screenshot", "Weitere Frage": "Another question", "Screenshots auswählen": "Choose screenshots", "Enter springt in die nächste Zeile. Am Laptop kannst du Screenshots mit Strg/Cmd + V einfügen.": "Enter jumps to the next line. On a laptop you can paste screenshots with Ctrl/Cmd + V.", "Fragennummer": "Question number", "Notiz (optional)": "Note (optional)", "Screenshot hinzufügen": "Add screenshot", "Zeile entfernen": "Remove line", "Obergrenze von {0} Screenshots erreicht – weitere Fragen bitte nur mit Nummer eintragen.": "Limit of {0} screenshots reached – please add further questions by number only.", "Das Bild konnte nicht gelesen werden.": "The image could not be read.", "1 Frage gemerkt": "1 question bookmarked", "{0} Fragen gemerkt": "{0} questions bookmarked", "Sitzt jetzt": "Got it now", "{0}× gemerkt": "bookmarked {0}×", "Screenshot": "Screenshot", "Screenshot gerade nicht verfügbar (offline?).": "Screenshot not available right now (offline?).", "Lade Screenshot …": "Loading screenshot …", "Alle ansehen ({0})": "View all ({0})", "Frage merken": "Bookmark question", "Alle gemerkten Fragen in diesem Fach sitzen.": "You've got all bookmarked questions in this subject.", "Noch keine Fragen aus diesem Fach gemerkt.": "No questions bookmarked from this subject yet.", "sitzen noch nicht": "not yet mastered", "sitzen jetzt": "mastered", "Screenshots gespeichert": "screenshots saved", "Filter": "Filter", "Sitzt noch nicht": "Not yet", "Sitzt": "Got it", "Alle": "All", "Keine Fragen in dieser Auswahl.": "No questions in this selection.", "Noch keine Fragen gemerkt. Trag knifflige Fragen per Fragennummer oder Screenshot ein – direkt beim Abschließen eines Tests oder hier mit „+ Frage merken“.": "No questions bookmarked yet. Add tricky questions by question number or screenshot – right when completing a test or here with “+ Bookmark question”.", "Screenshots werden verkleinert gespeichert, höchstens {0} pro Konto. Testergebnisse werden immer zuerst gespeichert.": "Screenshots are saved downsized, at most {0} per account. Test results are always saved first.", "Merkfrage bearbeiten": "Edit bookmark", "Thema": "Topic", "Screenshot auswählen": "Choose screenshot", "Anderen Screenshot wählen": "Choose another screenshot", "Am Laptop kannst du einen Screenshot auch mit Strg/Cmd + V einfügen.": "On a laptop you can also paste a screenshot with Ctrl/Cmd + V.", "Gespeichert: {0} von {1} Screenshots.": "Saved: {0} of {1} screenshots.", "z. B. Falle: Grad vs. Radiant": "e.g. trap: degrees vs. radians", "Du hast schon {0} Screenshots gespeichert – das ist die Obergrenze. Lösche alte Screenshots oder trag nur die Fragennummer ein.": "You've already saved {0} screenshots – that's the limit. Delete old screenshots or just enter the question number.", "Diese Merkfrage löschen?": "Delete this bookmark?", "Gib eine Fragennummer ein oder füge einen Screenshot hinzu.": "Enter a question number or add a screenshot.", "Frage No: {0} steht schon auf der Merkliste ({1}).": "Question No: {0} is already bookmarked ({1}).", "noch nie geklickt": "never clicked", "erst 1× geklickt": "clicked only once", "{0}× geklickt": "clicked {0}×", "{0} Punkte schlechter als davor": "{0} points worse than before", "{0}/{1} Unterthemen abgedeckt": "{0}/{1} subtopics covered", "Lern-Assistent": "Study assistant", "Wie entscheidet der Assistent?": "How does the assistant decide?", "Was du als Nächstes klicken könntest": "What you could click next", "Der Assistent bewertet jedes Kapitel: am stärksten das letzte Ergebnis, dann wie selten du es geklickt hast, ob es zuletzt schlechter geworden ist und wie viel davon abgedeckt ist. Offene Merkfragen zählen nur ein wenig. Kapitel mit laufendem Test lässt er weg. Auf der Startseite schaut er nur in Fächer, in denen du schon Tests hast, und zeigt höchstens zwei Kapitel pro Fach.": "The assistant rates every chapter: most of all by the latest result, then by how rarely you've clicked it, whether it recently got worse and how much of it is covered. Open bookmarks only count a little. Chapters with a running test are left out. On the home page it only looks at subjects where you already have tests and shows at most two chapters per subject.", "Schwächstes Unterthema: {0}": "Weakest subtopic: {0}", "Hier ist gerade nichts dringend – alle Kapitel sind gut und oft geklickt.": "Nothing urgent here right now – all chapters are good and clicked often.", "Gerade nichts dringend. Mit jedem Test werden die Vorschläge genauer.": "Nothing urgent right now. The suggestions get more precise with every test.", "Der Screenshot konnte nicht gespeichert werden – die Frage ist ohne Bild auf der Merkliste.": "The screenshot couldn't be saved – the question is bookmarked without the image.", "{0} Tests und {1} Merkfragen aus dem Backup übernommen.": "{0} tests and {1} bookmarks restored from the backup."};
 const DE={"#abort":"Abbrechen"};
 const tr=(k,...a)=>{let r=lang==="en"?(EN[k]!=null?EN[k]:k):(DE[k]!=null?DE[k]:k);a.forEach((v,i)=>{r=r.split("{"+i+"}").join(v)});return r};
 let infoK=["Lade Daten …",""];
 /* Neuigkeiten: neuester Eintrag zuerst. Bei jedem Update hier ergänzen. */
 const NEWS=[
+ {v:"2.7",d:"2026-11-29",de:["Merkliste: Knifflige Fragen per Fragennummer (z. B. 614564) oder Screenshot merken – direkt beim Abschließen eines Tests, über „Merkliste“ oben oder auf der Fachseite. Mit „Sitzt jetzt“ hakst du sie ab. Die Suche findet auch Fragennummern.","Lern-Assistent auf der Startseite und jeder Fachseite: schlägt Kapitel vor, die du als Nächstes klicken solltest – nach letztem Ergebnis, wie selten du sie geklickt hast, Trend, Abdeckung und offenen Merkfragen.","Trend-Pfeil: ↑ oder ↓ neben einem Ergebnis zeigt, ob der letzte Versuch im selben Modus mindestens 3 Punkte besser oder schlechter war.","Backups enthalten jetzt auch die Merkliste samt Screenshots."],
+  en:["Bookmarks: save tricky questions by question number (e.g. 614564) or screenshot – right when completing a test, via “Bookmarks” at the top or on the subject page. Tick them off with “Got it”. Search also finds question numbers.","Study assistant on the home page and every subject page: suggests chapters to click next – based on the latest result, how rarely you've clicked them, trend, coverage and open bookmarks.","Trend arrow: ↑ or ↓ next to a result shows whether the latest attempt in the same mode was at least 3 points better or worse.","Backups now include the bookmarks and their screenshots."]},
  {v:"2.6",d:"2026-11-29",de:["LBA-Prüfungsplan als Kalender-Tafel: die Prüfungstage nebeneinander, Fächer per Ziehen hineinschieben und innerhalb eines Tages sortieren. Die Reihenfolge erscheint nummeriert auf der Startseite."],
   en:["LBA exam plan as a calendar board: exam days side by side, drag subjects into them and sort them within a day. The order shows up numbered on the home page."]},
  {v:"2.5",d:"2026-11-29",de:["LBA-Prüfungsplan: Du wählst jetzt pro Prüfungstag die Fächer aus, statt jedem Fach einen Tag zuzuordnen."],
@@ -406,10 +451,11 @@ function applyStatic(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=tr(el.dataset.i18n)});
   if(fbAdmin){const n=fbAdmin.list.filter(f=>!f.done).length,b=document.getElementById("btnSettings");if(b&&n)b.insertAdjacentHTML("beforeend",`<span class="nbadge" aria-label="${tr("{0} neues Feedback",n)}">${n}</span>`)}
+  {const mb=document.getElementById("btnMarks"),n=marks.filter(m=>!m.ok).length;if(mb&&n)mb.insertAdjacentHTML("beforeend",`<span class="mcount" aria-label="${tr("{0} offene Merkfragen",n)}">${n}</span>`)}
   const f=document.getElementById("foot"); if(f) f.textContent=tr(FOOT);
   const si=document.getElementById("syncInfo"); if(si) si.textContent=tr(infoK[0])+infoK[1];
   if(typeof paintTheme==="function") paintTheme();
-  const qi=document.getElementById("q"); if(qi){qi.placeholder=tr("Pool suchen … z. B. VOR, 062-02");qi.setAttribute("aria-label",tr("Pool suchen"))}
+  const qi=document.getElementById("q"); if(qi){qi.placeholder=tr("Pool oder Frage suchen … z. B. VOR, 062-02, 614564");qi.setAttribute("aria-label",tr("Pool oder Frage suchen"))}
   const ib=document.getElementById("btnInfo"); if(ib){ib.setAttribute("aria-label",tr("Neuigkeiten"));ib.title=tr("Neuigkeiten");} paintNewsDot();
   if(typeof renderAcct==="function") renderAcct();
 }
@@ -433,20 +479,23 @@ function runSearch(q){
   q=q.trim().toLowerCase(); if(!q){box.hidden=true;inp.setAttribute("aria-expanded","false");return}
   if(!searchIdx) searchIdx=buildIndex();
   const terms=q.split(/\s+/).filter(Boolean);
-  sHits=searchIdx.filter(o=>terms.every(t=>o.hay.includes(t))).slice(0,40); sAct=sHits.length?0:-1;
+  const qd=q.replace(/^no:?\s*/,""), mH=/^\d{3,}$/.test(qd)?marks.filter(m=>m.qid&&m.qid.includes(qd)).slice(0,10).map(m=>({mark:m.id})):[];
+  sHits=[...mH,...searchIdx.filter(o=>terms.every(t=>o.hay.includes(t)))].slice(0,40); sAct=sHits.length?0:-1;
   const D=done(), Rn=entries.filter(e=>e.status==="running");
   const SS=struct();
-  box.innerHTML=sHits.length?sHits.map((o,i)=>{const s=SS.find(x=>x.code===o.subj),c=s.chapters.find(c=>c.code===o.ch);
+  box.innerHTML=sHits.length?sHits.map((o,i)=>{if(o.mark){const m=marks.find(x=>x.id===o.mark);return `<button type="button" class="hit ${i===sAct?"act":""}" role="option" data-hit="${i}"><span class="code">No: ${esc(m.qid)}</span><span>${tr("Merkliste")}<span class="hs">${esc(poolName(SS,m.code))}</span></span><span class="pill ${m.ok?"g":""}">${m.ok?tr("sitzt"):tr("offen")}</span></button>`}
+      const s=SS.find(x=>x.code===o.subj),c=s.chapters.find(c=>c.code===o.ch);
       const inf=o.code.length===6?chapterInfo(c,o.subj,D,Rn):subInfo(c.subs.find(x=>x.code===o.code),c,o.subj,D,Rn);
-      const pill=inf.p!=null?`<span class="pill ${cls(inf.p)}">${inf.p} %</span>`:inf.running?`<span class="pill p">${tr("in Arbeit")}</span>`:`<span class="pill">${tr("offen")}</span>`;
+      const pill=inf.p!=null?`<span class="pw"><span class="pill ${cls(inf.p)}">${inf.p} %</span>${arrow(inf.trend)}</span>`:inf.running?`<span class="pill p">${tr("in Arbeit")}</span>`:`<span class="pill">${tr("offen")}</span>`;
       return `<button type="button" class="hit ${i===sAct?"act":""}" role="option" data-hit="${i}"><span class="code">${esc(o.code)}</span><span>${esc(o.title)}<span class="hs">${esc(o.subj+" "+o.sname)} · ${esc(o.count)} ${tr("Fragen")}</span></span>${pill}</button>`}).join("")
     :`<div class="none">${tr("Nichts gefunden. Suche nach Nummer (z. B. 062-02) oder Begriff (z. B. VOR, Icing).")}</div>`;
   box.hidden=false; inp.setAttribute("aria-expanded","true");
 }
 function openHit(o){
   const box=document.getElementById("sres"); box.hidden=true; document.getElementById("q").value=""; document.getElementById("q").blur();
+  if(o.mark){markF={subj:"",st:"all"};if(location.hash==="#merk"){render();requestAnimationFrame(()=>{const r=document.getElementById("mk-"+o.mark);if(r){r.scrollIntoView({block:"center",behavior:"smooth"});r.classList.add("flash")}})}else{pendingHit={flash:"mk-"+o.mark};location.hash="merk"}return}
   open.add(o.ch); editPools=false;
-  const go=()=>{render();requestAnimationFrame(()=>{const r=document.getElementById("r-"+o.code);if(r){r.scrollIntoView({block:"center",behavior:"smooth"});r.classList.add("flash")}})};
+  const go=()=>{render();requestAnimationFrame(()=>{const r=document.getElementById(o.flash||"r-"+o.code);if(r){r.scrollIntoView({block:"center",behavior:"smooth"});r.classList.add("flash")}})};
   if(location.hash==="#s-"+o.subj) go(); else {pendingHit=o; location.hash="s-"+o.subj;}
 }
 let pendingHit=null;
@@ -460,7 +509,7 @@ const TOUR=[
  {t:"Deinen Fortschritt lesen",icon:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/>',
   b:["Jede Fachkachel zeigt einen Ring (wie viel abgedeckt ist) und Kästchen pro Kapitel.","Farbe nach dem letzten Ergebnis: grün ab 75 %, gelb 65–74 %, rot darunter.","Ein Klick auf ein Fach zeigt alle Kapitel, Unterthemen, Notizen und den Verlauf."]},
  {t:"Suchen und Wiederholen",icon:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
-  b:["Oben im Suchfeld findest du jeden Pool per Nummer oder Begriff, z. B. „VOR“ oder „062-02“.","„Wiederholen“ auf der Startseite sammelt alle Pools, deren letztes Ergebnis unter 75 % liegt."]},
+  b:["Oben im Suchfeld findest du jeden Pool per Nummer oder Begriff, z. B. „VOR“ oder „062-02“.","„Wiederholen“ auf der Startseite sammelt alle Pools, deren letztes Ergebnis unter 75 % liegt.","Die Merkliste sammelt knifflige Fragen per Nummer oder Screenshot. Der Lern-Assistent schlägt vor, welche Kapitel du als Nächstes klicken solltest."]},
  {t:"Einstellungen und Neuigkeiten",icon:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
   b:["In den Einstellungen: Sprache, Prüfungstermine, Backup und Feedback.","Das „i“ oben zeigt alle Neuerungen der App. Diese Anleitung findest du jederzeit wieder in den Einstellungen."]},
 ];
@@ -625,7 +674,7 @@ function calHtml(){
 }
 
 function setLang(l){ if(l!=="de"&&l!=="en") return; lang=l; settings.lang=l; try{localStorage.setItem("atplq-lang",l)}catch(e){} }
-let entries=[], settings={exams:DEFAULT_EXAMS,over:{},added:[],notes:{}}, db=null, mode="loading", chartMode={home:"study",subj:"study"}, open=new Set(), editPools=false;
+let marks=[], entries=[], settings={exams:DEFAULT_EXAMS,over:{},added:[],notes:{}}, db=null, mode="loading", chartMode={home:"study",subj:"study"}, open=new Set(), editPools=false;
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
@@ -685,11 +734,11 @@ function chapterInfo(c,subj,D,R){
   const frac=direct?1:vs.length?cov/vs.length:0;
   const last=latest(touch);
   const running=R.some(e=>fullSubj(e,subj)||e.code.startsWith(c.code));
-  return {frac,cov,n:vs.length,last,running,p:last?pct(last):null};
+  return {frac,cov,n:vs.length,last,running,p:last?pct(last):null,trend:trendOf(touch)};
 }
 function subInfo(x,c,subj,D,R){
-  const last=latest(D.filter(e=>e.code===x.code||e.code===c.code||fullSubj(e,subj)));
-  return {last,p:last?pct(last):null,running:R.some(e=>e.code===x.code||e.code===c.code||fullSubj(e,subj))};
+  const L=D.filter(e=>e.code===x.code||e.code===c.code||fullSubj(e,subj)), last=latest(L);
+  return {last,p:last?pct(last):null,trend:trendOf(L),running:R.some(e=>e.code===x.code||e.code===c.code||fullSubj(e,subj))};
 }
 function subjectInfo(s){
   const D=done(), R=entries.filter(e=>e.status==="running");
@@ -721,6 +770,26 @@ async function saveEntry(e){
 async function deleteEntry(id){
   entries=entries.filter(e=>e.id!==id); render();
   await deleteDoc(uref("entries",id));
+}
+async function saveMark(m,img){
+  m.updated=Date.now();
+  const i=marks.findIndex(x=>x.id===m.id); if(i>=0) marks[i]=m; else marks.push(m);
+  if(typeof img==="string") imgCache.set(m.id,img); else if(img===null) imgCache.delete(m.id);
+  render();
+  const {id,...body}=m; const pm=setDoc(uref("marks",id),body);
+  if(typeof img==="string") setDoc(uref("markimg",id),{data:img}).catch(()=>{const cur=marks.find(x=>x.id===id);imgCache.delete(id);
+    if(cur){cur.img=false;const {id:_,...b2}=cur;setDoc(uref("marks",id),b2).catch(()=>{});render()}
+    alertDlg(tr("Der Screenshot konnte nicht gespeichert werden – die Frage ist ohne Bild auf der Merkliste."))});
+  else if(img===null) deleteDoc(uref("markimg",id)).catch(()=>{});
+  await pm;
+}
+async function deleteMark(id){
+  const m=marks.find(x=>x.id===id); marks=marks.filter(x=>x.id!==id); imgCache.delete(id); mkOpen.delete(id); render();
+  await deleteDoc(uref("marks",id)); if(m&&m.img) deleteDoc(uref("markimg",id)).catch(()=>{});
+}
+async function loadMarkImg(id){
+  if(imgCache.has(id)) return imgCache.get(id);
+  const d=await getDoc(uref("markimg",id)); const v=d.exists()?d.data().data:null; imgCache.set(id,v); return v;
 }
 async function saveSettings(){
   render();
@@ -772,7 +841,7 @@ async function boot(){
   render();
   onAuthStateChanged(auth,u=>{
     unsubs.forEach(f=>f()); unsubs=[];
-    user=u; authReady=true; entries=[]; toured=false; fbAdmin=null; settings={exams:DEFAULT_EXAMS,over:{},added:[],notes:{}};
+    user=u; authReady=true; entries=[]; marks=[]; imgCache.clear(); mkOpen.clear(); toured=false; fbAdmin=null; settings={exams:DEFAULT_EXAMS,over:{},added:[],notes:{}};
     document.body.classList.toggle("out",!u);
     renderAcct();
     if(!u){setInfo("Bitte anmelden");render();return}
@@ -784,6 +853,8 @@ async function boot(){
     unsubs.push(onSnapshot(collection(fs,"users",u.uid,"entries"),snap=>{
       entries=snap.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e&&typeof e.code==="string");
       gotE=true;ready();render()},fail));
+    unsubs.push(onSnapshot(collection(fs,"users",u.uid,"marks"),snap=>{
+      marks=snap.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m&&typeof m.code==="string"); render()},()=>{}));
     isAdminUser(u).then(ok=>{ if(!ok||user!==u) return;
       fbAdmin={list:[],setDone:(id,v)=>{const f=fbAdmin.list.find(x=>x.id===id);const {id:_,...b}=f;return setDoc(doc(fs,"feedback",id),{...b,done:!!v})},del:id=>deleteDoc(doc(fs,"feedback",id))};
       unsubs.push(onSnapshot(collection(fs,"feedback"),snap=>{ if(!fbAdmin) return; fbAdmin.list=snap.docs.map(d=>({id:d.id,...d.data()}));
@@ -797,6 +868,8 @@ async function boot(){
 async function deleteAccount(){
   const ids=entries.map(e=>e.id);
   for(let i=0;i<ids.length;i+=400){const b=writeBatch(fs);ids.slice(i,i+400).forEach(id=>b.delete(uref("entries",id)));await b.commit()}
+  const mids=marks.map(m=>m.id);
+  for(let i=0;i<mids.length;i+=200){const b=writeBatch(fs);mids.slice(i,i+200).forEach(id=>{b.delete(uref("marks",id));b.delete(uref("markimg",id))});await b.commit()}
   await deleteDoc(uref("config","settings"));
   try{await deleteUser(auth.currentUser)}
   catch(e){ if(e.code==="auth/requires-recent-login"){alertDlg(tr("Deine Daten sind gelöscht. Zum Löschen des Kontos selbst bitte einmal ab- und wieder anmelden und es dann erneut versuchen."))} else throw e }
@@ -812,7 +885,7 @@ function render(){
   if(gate&&gate()) return;
   const h=location.hash.replace("#","");
   const m=/^s-(\d{3})$/.exec(h);
-  if(m&&STRUCT.find(s=>s.code===m[1])) renderSubject(m[1]); else renderHome();
+  if(h==="merk") renderMarks(); else if(m&&STRUCT.find(s=>s.code===m[1])) renderSubject(m[1]); else renderHome();
 }
 function renderCountdown(){
   const t=today();
@@ -860,8 +933,9 @@ function renderHome(){
     <div class="runrow"><div><span class="code">${esc(e.code)}</span> ${esc((findPool(S,e.code)||{}).title||"")}
       <div class="sub" style="margin:2px 0 0">${e.mode==="exam"?"Exam":"Study"} · ${tr("seit {0} ({1} Tage)",fd(e.start),days(e.start,today()))}</div></div>
       <div class="acts"><button class="sm pri" data-finish="${esc(e.id)}">${tr("Abschließen")}</button><button class="sm" data-abort="${esc(e.id)}">${tr("#abort")}</button></div></div>`).join("")}</div></section>`:""}
+  ${D.length?assistSection(S,D,null,5):""}
   ${D.length?`<section><div class="sh"><h2>${tr("Wiederholen")}</h2><span class="sub" style="margin:0">${tr("Letztes Ergebnis unter 75 %")}</span></div><div class="panel rep">${rep.length?rep.map(e=>`
-    <div class="rr"><span class="code">${esc(e.code)}</span><span>${esc((findPool(S,e.code)||{}).title||"")}<span class="sub" style="display:block;margin:0">${e.mode==="exam"?"Exam":"Study"} · ${fd(e.end||e.start)} · ${esc(e.correct)}/${esc(e.total)}</span></span><span class="pill ${cls(pct(e))}">${pct(e)} %</span><button class="sm" data-pool="${esc(e.code)}">${tr("Wiederholen")}</button></div>`).join(""):`<div class="ok">${tr("Alles im grünen Bereich – kein Pool unter 75 %.")}</div>`}</div></section>`:""}
+    <div class="rr"><span class="code">${esc(e.code)}</span><span>${esc((findPool(S,e.code)||{}).title||"")}<span class="sub" style="display:block;margin:0">${e.mode==="exam"?"Exam":"Study"} · ${fd(e.end||e.start)} · ${esc(e.correct)}/${esc(e.total)}</span></span><span class="pw"><span class="pill ${cls(pct(e))}">${pct(e)} %</span>${arrow(trendOf(D.filter(x=>x.code===e.code)))}</span><button class="sm" data-pool="${esc(e.code)}">${tr("Wiederholen")}</button></div>`).join(""):`<div class="ok">${tr("Alles im grünen Bereich – kein Pool unter 75 %.")}</div>`}</div></section>`:""}
   <section><div class="sh"><h2>${tr("Fächer")}</h2>${legend()}</div>
   <div class="board">${infos.map(i=>`
     <button class="strip ${cls(i.lastP)}" data-subj="${i.s.code}" aria-label="${esc(i.s.code+" "+i.s.name)}">
@@ -888,7 +962,7 @@ function renderSubject(code){
   const S=struct(), s=S.find(x=>x.code===code), i=subjectInfo(s);
   const D=done(), R=entries.filter(e=>e.status==="running");
   const mine=entries.filter(e=>subjOf(e.code)===code).sort((a,b)=>sortKey(a)<sortKey(b)?1:-1);
-  const pool=(c,info,lvl)=>info.running&&!info.last?'<span class="pill p">'+tr("in Arbeit")+'</span>':info.p!=null?`<span class="pill ${cls(info.p)}">${info.p} %</span>${info.running?' <span class="pill p">•</span>':""}`:'<span class="pill">'+tr("offen")+'</span>';
+  const pool=(c,info,lvl)=>info.running&&!info.last?'<span class="pill p">'+tr("in Arbeit")+'</span>':info.p!=null?`<span class="pill ${cls(info.p)}">${info.p} %</span>${arrow(info.trend)}${info.running?' <span class="pill p">•</span>':""}`:'<span class="pill">'+tr("offen")+'</span>';
   V.innerHTML=`
   <section style="margin-top:14px"><a class="back" href="#">← ${tr("Alle Fächer")}</a>
     <div class="sh" style="margin-top:6px"><h2 style="font-size:clamp(26px,3vw,34px)"><span class="code">${code}</span> ${esc(s.name)}</h2>
@@ -900,12 +974,13 @@ function renderSubject(code){
       <div><b>${i.avgE==null?"–":i.avgE+" %"}</b><span>Ø Exam</span></div>
       <div><b>${hm(i.mins).replace(" h","")}</b><span>${tr("Stunden Lernzeit")}</span></div>
     </div></section>
+  ${i.tests?assistSection(S,D,code,3):""}
   <section><div class="sh"><h2>${tr("Verlauf")}</h2>${segHtml("subj")}</div><div class="panel"><div class="fig" id="fig"></div></div></section>
   <section><div class="sh"><h2>Pools</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${legend()}<button class="sm ${editPools?"pri":""}" id="btnEditPools">${editPools?tr("Bearbeiten beenden"):tr("Pools bearbeiten")}</button></div></div>
   ${s.chapters.filter(c=>editPools||!c.hidden).map(c=>{const ci=chapterInfo(c,code,D,R);const isOpen=open.has(c.code);
     return `<div class="ch ${c.hidden?"hidden":""}"><div class="row head" id="r-${c.code}">
       <button class="tog" data-tog="${c.code}" aria-expanded="${isOpen}" aria-label="${tr("Unterthemen ein- oder ausblenden")}">${isOpen?"▾":"▸"}</button>
-      <span class="code">${c.code}</span><span>${esc(c.title)} <span class="sub" style="display:inline">· ${ci.cov}/${ci.n}</span>${editPools?"":`<button class="nbtn ${(settings.notes||{})[c.code]?"has":""}" data-note="${c.code}" aria-label="${tr("Notiz zu {0}",c.code)}">${NOTE_ICON}${(settings.notes||{})[c.code]?"":tr("Notiz")}</button>`}</span><span class="cnt num">${esc(c.count)}</span>
+      <span class="code">${c.code}</span><span>${esc(c.title)} <span class="sub" style="display:inline">· ${ci.cov}/${ci.n}</span>${editPools?"":`<button class="nbtn ${(settings.notes||{})[c.code]?"has":""}" data-note="${c.code}" aria-label="${tr("Notiz zu {0}",c.code)}">${NOTE_ICON}${(settings.notes||{})[c.code]?"":tr("Notiz")}</button>`}${editPools?"":mkBadge(c.code)}</span><span class="cnt num">${esc(c.count)}</span>
       <span class="st">${pool(c,ci)}</span>
       ${editPools?`<button class="sm add" data-pedit="${c.code}" aria-label="${tr("Kapitel bearbeiten")}">✎</button>`:`<button class="add" data-pool="${c.code}" aria-label="${tr("Test für {0}",c.code)}">+</button>`}</div>
       ${(settings.notes||{})[c.code]&&!editPools?`<div class="cnote">${esc(settings.notes[c.code].text||"")}<small>${tr("Notiz")} · ${fd(settings.notes[c.code].date)}</small></div>`:""}
@@ -915,9 +990,140 @@ function renderSubject(code){
     </div>`}).join("")}
   ${editPools?`<button data-padd="${code}">+ ${tr("Kapitel hinzufügen")}</button>`:""}
   </section>
+  ${marksSection(S,code)}
   <section><div class="sh"><h2>${tr("Alle Tests in {0}",code)}</h2></div>${histTable(S,mine,true)}</section>`;
+  fillMk();
   drawChart(D.filter(e=>subjOf(e.code)===code&&(e.mode==="exam")===(chartMode.subj==="exam")),S);
 }
+
+/* ---------- trend ---------- */
+function trendOf(list){const s=list.slice().sort((a,b)=>sortKey(a)<sortKey(b)?1:-1),l=s[0];if(!l)return null;const p=s.slice(1).find(e=>(e.mode==="exam")===(l.mode==="exam"));if(!p)return null;const d=pct(l)-pct(p);return Math.abs(d)>=3?{d,mode:l.mode}:null}
+const arrow=t=>{if(!t)return "";const x=tr(t.d>0?"{0} Punkte besser als der Versuch davor ({1})":"{0} Punkte schlechter als der Versuch davor ({1})",Math.abs(t.d),t.mode==="exam"?"Exam":"Study");return `<span class="tarr ${t.d>0?"up":"dn"}" title="${esc(x)}" aria-label="${esc(x)}">${t.d>0?"↑":"↓"}</span>`};
+
+/* ---------- Merkliste ---------- */
+const MARK_LIMIT=300, IMG_MAX=260000, imgCache=new Map(), mkOpen=new Set();
+let markF={subj:"",st:"open"}, onPasteImg=null, asHelp=false;
+const CAM='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const BOOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const markImgs=()=>marks.filter(m=>m.img).length;
+const cleanMark=m=>m&&typeof m.code==="string"&&/^\d{3}(-\d{2}){0,2}$/.test(m.code)?{id:/^[A-Za-z0-9_-]{1,60}$/.test(m.id||"")?m.id:uid(),code:m.code,qid:/^\d{1,10}$/.test(String(m.qid||""))?String(m.qid):"",note:String(m.note||"").slice(0,4000),ok:!!m.ok,img:false,n:Math.max(1,Math.floor(+m.n||1)),created:+m.created||Date.now(),updated:Date.now()}:null;
+function pickImgs(multi){return new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=!!multi;i.style.display="none";(dlg.open?dlg:document.body).appendChild(i);i.onchange=()=>{res([...i.files]);i.remove()};i.addEventListener("cancel",()=>i.remove());i.click()})}
+async function shrinkImg(file){
+  const url=URL.createObjectURL(file);
+  try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    let max=1400,q=.72,out="";
+    for(let k=0;k<8;k++){const sc=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*sc));c.height=Math.max(1,Math.round(im.naturalHeight*sc));
+      const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);
+      if(out.length<=IMG_MAX)break; if(q>.5)q-=.1;else max=Math.round(max*.8)}
+    return out}finally{URL.revokeObjectURL(url)}}
+function addMarksFromTest(e,list){
+  const seen=new Map();
+  list.forEach(x=>{const o=x.q&&seen.get(x.q);if(o){o.note=[o.note,x.note].filter(Boolean).join("\n");if(!o.img)o.img=x.img}else seen.set(x.q||Symbol(),{...x})});
+  for(const x of seen.values()){const ex=x.q&&marks.find(m=>m.qid===x.q), nimg=x.img&&!(ex&&ex.img)?x.img:undefined;
+    const m=ex?{...ex,ok:false,n:(ex.n||1)+1,note:[ex.note,x.note].filter(Boolean).join("\n"),img:!!ex.img||!!nimg}:{id:uid(),code:e.code,qid:x.q,note:x.note,ok:false,img:!!nimg,n:1,created:Date.now(),entry:e.id};
+    saveMark(m,nimg).catch(err=>console.warn(err))}}
+const mkBadge=code=>{const n=marks.filter(m=>!m.ok&&m.code.startsWith(code)).length;return n?`<button type="button" class="nbtn mkbadge" data-mkall="${subjOf(code)}" aria-label="${tr(n===1?"1 offene Merkfrage":"{0} offene Merkfragen",n)}" title="${tr(n===1?"1 offene Merkfrage":"{0} offene Merkfragen",n)}">${BOOK}${n}</button>`:""};
+function markRow(S,m){
+  return `<div class="mk ${m.ok?"ok":""}" id="mk-${esc(m.id)}">
+    <span class="mkchk"><input type="checkbox" data-mkok="${esc(m.id)}" ${m.ok?"checked":""} aria-label="${tr("Sitzt jetzt")}" title="${tr("Sitzt jetzt")}"></span>
+    <div class="mkb"><div class="mkh">${m.qid?`<span class="qid num">No: ${esc(m.qid)}</span>`:""}<span><span class="code">${esc(m.code)}</span> ${esc((findPool(S,m.code)||{}).title||"")}</span>${(m.n||1)>1?`<span class="pill r">${tr("{0}× gemerkt",m.n)}</span>`:""}${m.ok?`<span class="pill g">${tr("sitzt")}</span>`:""}</div>
+    ${m.note?`<div class="mkn">${esc(m.note)}</div>`:""}${m.img&&mkOpen.has(m.id)?`<div class="mki" id="mki-${esc(m.id)}"></div>`:""}</div>
+    <div class="mka">${m.img?`<button type="button" class="sm" data-mkimg="${esc(m.id)}" aria-expanded="${mkOpen.has(m.id)}">${CAM}<span class="hide-s"> ${tr("Screenshot")}</span></button>`:""}<button type="button" class="sm" data-mkedit="${esc(m.id)}" aria-label="${tr("Bearbeiten")}">✎</button></div></div>`}
+function fillMk(){mkOpen.forEach(id=>{const el=document.getElementById("mki-"+id);if(!el)return;
+  const put=v=>{const e2=document.getElementById("mki-"+id);if(e2)e2.innerHTML=v?`<img alt="Screenshot" src="${v}" data-mkbig="${esc(id)}">`:`<div class="sub">${tr("Screenshot gerade nicht verfügbar (offline?).")}</div>`};
+  if(imgCache.has(id))put(imgCache.get(id));else{el.innerHTML=`<div class="sub">${tr("Lade Screenshot …")}</div>`;loadMarkImg(id).then(put).catch(()=>put(null))}})}
+function marksSection(S,code){
+  const all=marks.filter(m=>subjOf(m.code)===code), L=all.filter(m=>!m.ok).sort((a,b)=>a.code.localeCompare(b.code)||(a.created||0)-(b.created||0));
+  return `<section><div class="sh"><h2>${tr("Merkliste")}</h2><div style="display:flex;gap:8px;flex-wrap:wrap">${all.length?`<button class="sm" data-mkall="${code}">${tr("Alle ansehen ({0})",all.length)}</button>`:""}<button class="sm" data-mkadd="${code}">+ ${tr("Frage merken")}</button></div></div>
+    <div class="panel mkl">${L.length?L.map(m=>markRow(S,m)).join(""):`<div class="empty">${all.length?tr("Alle gemerkten Fragen in diesem Fach sitzen."):tr("Noch keine Fragen aus diesem Fach gemerkt.")}</div>`}</div></section>`}
+function renderMarks(){
+  const S=struct(), nOpen=marks.filter(m=>!m.ok).length;
+  if(markF.subj&&!marks.some(m=>subjOf(m.code)===markF.subj)) markF.subj="";
+  const L=marks.filter(m=>(!markF.subj||subjOf(m.code)===markF.subj)&&(markF.st==="all"||(markF.st==="open"?!m.ok:m.ok))).sort((a,b)=>a.code.localeCompare(b.code)||(a.created||0)-(b.created||0));
+  V.innerHTML=`<section style="margin-top:14px"><a class="back" href="#">← ${tr("Alle Fächer")}</a>
+    <div class="sh" style="margin-top:6px"><h2 style="font-size:clamp(26px,3vw,34px)">${tr("Merkliste")}</h2><button class="pri" data-mkadd="${markF.subj}">+ ${tr("Frage merken")}</button></div>
+    <div class="stats"><div><b>${nOpen}</b><span>${tr("sitzen noch nicht")}</span></div><div><b>${marks.length-nOpen}</b><span>${tr("sitzen jetzt")}</span></div><div><b>${markImgs()}/${MARK_LIMIT}</b><span>${tr("Screenshots gespeichert")}</span></div></div>
+    <div class="mkf"><select id="mkSubj" aria-label="${tr("Fach")}"><option value="">${tr("Alle Fächer")}</option>${S.filter(s=>marks.some(m=>subjOf(m.code)===s.code)).map(s=>`<option value="${s.code}" ${markF.subj===s.code?"selected":""}>${s.code} ${esc(s.name)}</option>`).join("")}</select>
+      <div class="seg" role="group" aria-label="${tr("Filter")}">${[["open","Sitzt noch nicht"],["ok","Sitzt"],["all","Alle"]].map(([v,l])=>`<button type="button" data-mkf="${v}" aria-pressed="${markF.st===v}">${tr(l)}</button>`).join("")}</div></div>
+    <div class="panel mkl">${L.length?L.map(m=>markRow(S,m)).join(""):`<div class="empty">${marks.length?tr("Keine Fragen in dieser Auswahl."):tr("Noch keine Fragen gemerkt. Trag knifflige Fragen per Fragennummer oder Screenshot ein – direkt beim Abschließen eines Tests oder hier mit „+ Frage merken“.")}</div>`}</div>
+    <p class="sub">${tr("Screenshots werden verkleinert gespeichert, höchstens {0} pro Konto. Testergebnisse werden immer zuerst gespeichert.",MARK_LIMIT)}</p></section>`;
+  fillMk();
+}
+function markDialog(init){
+  const S=struct();
+  const m={id:null,code:"",qid:"",note:"",ok:false,img:false,n:1,...init};
+  const isNew=!m.id; let img; // undefined = unverändert, null = entfernt, string = neu
+  const subj=m.code?subjOf(m.code):(curSubj()||S[0].code);
+  showDlg(`<h2>${isNew?tr("Frage merken"):tr("Merkfrage bearbeiten")}</h2>
+    <div class="g2"><label class="fl"><span>${tr("Fach")}</span><select id="mSubj">${S.map(s=>`<option value="${s.code}" ${s.code===subj?"selected":""}>${s.code} ${esc(s.name)}</option>`).join("")}</select></label>
+    <label class="fl"><span>${tr("Thema")}</span><select id="mPool"></select></label></div>
+    <label class="fl"><span>${tr("Fragennummer")}</span><span class="qin"><span class="num">No:</span><input id="mQ" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off" placeholder="614564" value="${esc(m.qid)}"></span></label>
+    <div class="fl"><span>Screenshot</span><div class="mimg" id="mImg"></div><div class="mbtns"><button type="button" class="sm" id="mPick">${CAM} <span id="mPickL">${tr("Screenshot auswählen")}</span></button><button type="button" class="sm ghost" id="mRm" hidden>${tr("Entfernen")}</button></div>
+      <div class="sub" style="margin:0">${tr("Am Laptop kannst du einen Screenshot auch mit Strg/Cmd + V einfügen.")} ${tr("Gespeichert: {0} von {1} Screenshots.",markImgs(),MARK_LIMIT)}</div></div>
+    <label class="fl"><span>${tr("Notiz")}</span><textarea id="mNote" placeholder="${tr("z. B. Falle: Grad vs. Radiant")}">${esc(m.note)}</textarea></label>
+    <label class="chk"><input type="checkbox" id="mOk" ${m.ok?"checked":""}> ${tr("Sitzt jetzt")}</label>
+    <div class="err" id="mErr" role="alert"></div>
+    <div class="dact">${isNew?"":`<button type="button" class="danger sp" id="mDel">${tr("Löschen")}</button>`}<button type="button" id="mNo">${tr("Abbrechen")}</button><button type="submit" class="pri">${tr("Speichern")}</button></div>`,()=>{
+    const $=id=>document.getElementById(id);
+    const fill=keep=>{const s=S.find(x=>x.code===$("mSubj").value);const o=[`<option value="${s.code}">${s.code} – ${tr("ganzes Fach")}</option>`];
+      s.chapters.filter(c=>!c.hidden).forEach(c=>{o.push(`<option value="${c.code}">${c.code} ${esc(c.title)}</option>`);c.subs.filter(x=>!x.hidden).forEach(x=>o.push(`<option value="${x.code}">\u2003${x.code} ${esc(x.title)}</option>`))});
+      $("mPool").innerHTML=o.join("");if(keep&&m.code&&subjOf(m.code)===s.code)$("mPool").value=m.code};
+    fill(true); $("mSubj").onchange=()=>fill(false);
+    $("mQ").oninput=()=>{$("mQ").value=$("mQ").value.replace(/\D/g,"")};
+    const show=src=>{$("mImg").innerHTML=src?`<img alt="Screenshot" src="${src}">`:"";$("mRm").hidden=!src;$("mPickL").textContent=src?tr("Anderen Screenshot wählen"):tr("Screenshot auswählen")};
+    if(m.img){$("mImg").innerHTML=`<div class="sub">${tr("Lade Screenshot …")}</div>`;loadMarkImg(m.id).then(v=>{if(img===undefined&&$("mImg"))show(v)}).catch(()=>{if($("mImg"))$("mImg").innerHTML=`<div class="sub">${tr("Screenshot gerade nicht verfügbar (offline?).")}</div>`})}
+    const take=async files=>{const f=files[0];if(!f)return;
+      if(!m.img&&typeof img!=="string"&&markImgs()>=MARK_LIMIT){$("mErr").textContent=tr("Du hast schon {0} Screenshots gespeichert – das ist die Obergrenze. Lösche alte Screenshots oder trag nur die Fragennummer ein.",MARK_LIMIT);return}
+      $("mErr").textContent="";try{img=await shrinkImg(f);show(img)}catch(err){$("mErr").textContent=tr("Das Bild konnte nicht gelesen werden.")}};
+    $("mPick").onclick=async()=>take(await pickImgs(false));
+    $("mRm").onclick=()=>{img=null;show(null)};
+    onPasteImg=f=>{take(f);return true};
+    $("mNo").onclick=closeDlg;
+    if($("mDel")) $("mDel").onclick=()=>confirmDlg(tr("Diese Merkfrage löschen?"),tr("Löschen"),()=>deleteMark(m.id));
+    form.onsubmit=async ev=>{ev.preventDefault();
+      const q=$("mQ").value.trim(), hasImg=img===undefined?!!m.img:!!img;
+      if(!q&&!hasImg){$("mErr").textContent=tr("Gib eine Fragennummer ein oder füge einen Screenshot hinzu.");return}
+      const dup=q&&marks.find(x=>x.qid===q&&x.id!==m.id);
+      if(dup){$("mErr").textContent=tr("Frage No: {0} steht schon auf der Merkliste ({1}).",q,dup.code);return}
+      const out={...m,id:m.id||uid(),code:$("mPool").value,qid:q,note:$("mNote").value.trim(),ok:$("mOk").checked,img:hasImg,n:m.n||1,created:m.created||Date.now()};
+      closeDlg();
+      try{await saveMark(out,img)}catch(err){alertDlg(tr("Speichern fehlgeschlagen: ")+(err&&err.code||err))}};
+  });
+}
+
+/* ---------- Lern-Assistent ---------- */
+function advise(S,D,only,max){
+  const R=entries.filter(e=>e.status==="running"), om=marks.filter(m=>!m.ok), started=new Set(D.map(e=>subjOf(e.code))), L=[];
+  for(const s of S){ if(only?s.code!==only:!started.has(s.code)) continue;
+    for(const c of s.chapters){ if(c.hidden) continue;
+      const ci=chapterInfo(c,s.code,D,R); if(ci.running) continue;
+      const n=D.filter(e=>fullSubj(e,s.code)||e.code.startsWith(c.code)).length, p=ci.p;
+      const mk=om.filter(m=>m.code.startsWith(c.code)).length;
+      const weak=p==null?.2:Math.max(0,Math.min(1,(90-p)/35)), rare=[1,.6,.35,.15][n]??0;
+      const drop=ci.trend&&ci.trend.d<0?Math.min(1,-ci.trend.d/15):0, cov=1-ci.frac, mkw=Math.min(mk,5)/5;
+      const score=.5*weak+.22*rare+.12*drop+.08*cov+.08*mkw;
+      let ws=null; c.subs.filter(x=>!x.hidden).forEach(x=>{const l=latest(D.filter(e=>e.code===x.code));if(l){const sp=pct(l);if(sp<75&&(p==null||sp<p)&&(!ws||sp<ws.p))ws={code:x.code,title:x.title,p:sp}}});
+      const why=[];
+      if(p!=null) why.push({k:.5*weak+.001,h:`<span class="pill ${cls(p)}">${p} %</span> ${tr("zuletzt")}`});
+      why.push({k:.22*rare,h:n===0?tr("noch nie geklickt"):n===1?tr("erst 1× geklickt"):tr("{0}× geklickt",n)});
+      if(drop) why.push({k:.12*drop,h:`<span class="tarr dn">↓</span> ${tr("{0} Punkte schlechter als davor",-ci.trend.d)}`});
+      if(cov>0&&cov<1) why.push({k:.08*cov,h:tr("{0}/{1} Unterthemen abgedeckt",ci.cov,ci.n)});
+      if(mk) why.push({k:.08*mkw,h:mk===1?tr("1 offene Merkfrage"):tr("{0} offene Merkfragen",mk)});
+      L.push({s,c,score,why:why.sort((a,b)=>b.k-a.k).slice(0,3).map(w=>w.h),ws});
+    }}
+  L.sort((a,b)=>b.score-a.score||a.c.code.localeCompare(b.c.code));
+  const out=[],per={};
+  for(const x of L){ if(x.score<.2) break; if(!only&&(per[x.s.code]||0)>=2) continue; per[x.s.code]=(per[x.s.code]||0)+1; out.push(x); if(out.length>=max) break }
+  return out;
+}
+function assistSection(S,D,only,max){
+  const L=advise(S,D,only,max);
+  return `<section><div class="sh"><h2>${tr("Lern-Assistent")} <button type="button" class="ibtn" data-ashelp="1" aria-expanded="${asHelp}" aria-controls="asHelp" aria-label="${tr("Wie entscheidet der Assistent?")}">i</button></h2><span class="sub" style="margin:0">${tr("Was du als Nächstes klicken könntest")}</span></div>
+    <div class="help" id="asHelp" ${asHelp?"":"hidden"} style="margin-bottom:12px">${tr("Der Assistent bewertet jedes Kapitel: am stärksten das letzte Ergebnis, dann wie selten du es geklickt hast, ob es zuletzt schlechter geworden ist und wie viel davon abgedeckt ist. Offene Merkfragen zählen nur ein wenig. Kapitel mit laufendem Test lässt er weg. Auf der Startseite schaut er nur in Fächer, in denen du schon Tests hast, und zeigt höchstens zwei Kapitel pro Fach.")}</div>
+    <div class="panel">${L.length?`<ol class="asl">${L.map((x,i)=>`<li class="as"><span class="asn">${i+1}</span><div><button type="button" class="aslink" data-go="${x.c.code}"><span class="code">${x.c.code}</span> ${esc(x.c.title)}</button>${only?"":`<div class="sub" style="margin:0">${esc(x.s.code+" "+x.s.name)}</div>`}
+      <div class="asw">${x.why.map(w=>`<span>${w}</span>`).join("")}</div>${x.ws?`<div class="asw">${tr("Schwächstes Unterthema: {0}",`<span class="code">${x.ws.code}</span> ${esc(x.ws.title)} (${x.ws.p} %)`)}</div>`:""}</div>
+      <button type="button" class="sm" data-pool="${x.c.code}">${tr("Test starten")}</button></li>`).join("")}</ol>`
+      :`<div class="ok" style="color:var(--mut)">${only?tr("Hier ist gerade nichts dringend – alle Kapitel sind gut und oft geklickt."):tr("Gerade nichts dringend. Mit jedem Test werden die Vorschläge genauer.")}</div>`}</div></section>`}
 
 /* ---------- chart ---------- */
 let chartData=[],chartS=null;
@@ -949,7 +1155,7 @@ const chartRO=new ResizeObserver(()=>paint());
 
 /* ---------- dialogs ---------- */
 const dlg=document.getElementById("dlg"), form=document.getElementById("dlgForm");
-function showDlg(html,bind){dlg.classList.remove("wide");form.innerHTML=html;bind&&bind();if(!dlg.open)dlg.showModal()}
+function showDlg(html,bind){onPasteImg=null;dlg.classList.remove("wide");form.innerHTML=html;bind&&bind();if(!dlg.open)dlg.showModal()}
 function closeDlg(){dlg.close()}
 dlg.addEventListener("click",e=>{if(e.target===dlg)closeDlg()});
 
@@ -982,6 +1188,10 @@ function entryDialog(init){
       <div class="fl"><span>${tr("Ergebnis")}</span><div class="res" id="fPct">–</div></div></div></div>
     <div class="g2"><label class="fl"><span>${tr("Zeit Stunden")}</span><input type="number" inputmode="numeric" min="0" id="fH" value="${h}"></label><label class="fl"><span>${tr("Minuten")}</span><input type="number" inputmode="numeric" min="0" max="59" id="fM" value="${mi}"></label></div>
     <label class="fl"><span>${tr("Notiz")}</span><textarea id="fNote">${esc(e.note)}</textarea></label>
+    <div class="mkadd" id="wMk"><div class="mkah"><b>${tr("Fragen für die Merkliste")}</b><span class="sub" style="margin:0">${tr("optional – Fragennummer und/oder Screenshot")}</span></div>
+      <div id="mkRows"></div>
+      <div class="mbtns"><button type="button" class="sm" id="mkMore">+ ${tr("Weitere Frage")}</button><button type="button" class="sm" id="mkShots">${CAM} ${tr("Screenshots auswählen")}</button></div>
+      <div class="sub" style="margin:0">${tr("Enter springt in die nächste Zeile. Am Laptop kannst du Screenshots mit Strg/Cmd + V einfügen.")}</div><div class="err" id="mkErr"></div></div>
     <div class="err" id="fErr"></div>
     <div class="dact">${isNew?"":'<button type="button" class="danger sp" id="fDel">'+tr("Löschen")+'</button>'}<button type="button" id="fCancel">${tr("Abbrechen")}</button><button type="submit" class="pri" id="fSave">${tr("Speichern")}</button></div>`,()=>{
     const $=id=>document.getElementById(id);
@@ -1002,10 +1212,29 @@ function entryDialog(init){
       $("fSlide").style.setProperty("--p",((v-1)/Math.max(1,max-1)*100)+"%");
       $("slNote").textContent=((isNew||touched)?v>=pc:e.full!==false)?tr("Alle Fragen – der Pool zählt danach als abgedeckt."):tr("Teil des Pools – zählt für Ergebnisse und Verlauf, deckt den Pool aber nicht ab.")};
     const isFull=()=>{const p=findPool(S,$("fPool").value);return (+$("fTot").value||0)>=(+(p&&p.count)||0)};
-    const upd=()=>{const st=$("fStat").value; $("wRes").style.display=st==="done"?"":"none"; $("wEnd").style.visibility=st==="running"?"hidden":"visible";
+    const upd=()=>{const st=$("fStat").value; $("wRes").style.display=st==="done"?"":"none"; $("wMk").style.display=st==="done"?"":"none"; $("wEnd").style.visibility=st==="running"?"hidden":"visible";
       if(st!=="running"&&!$("fEnd").value) $("fEnd").value=today();
       const c=+$("fCor").value,t=+$("fTot").value; const p=t>0&&$("fCor").value!==""?Math.floor(c/t*100):null; $("fPct").textContent=p==null?"–":p+" %"; $("fPct").style.color=p==null?"":`var(--${cls(p)})`};
     fillPools(true);
+    const mrows=new Map(); let rk=0, curRow=null;
+    const imgsUsed=()=>markImgs()+[...mrows.values()].filter(Boolean).length;
+    const setThumb=(r,v)=>{mrows.set(r.dataset.k,v);r.querySelector(".mkth").innerHTML=v?`<img alt="Screenshot" src="${v}">`:""};
+    const addRow=()=>{const k="r"+(rk++);mrows.set(k,null);$("mkRows").insertAdjacentHTML("beforeend",`<div class="mkr" data-k="${k}"><span class="qin"><span class="num">No:</span><input class="mkq" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off" placeholder="${tr("Nummer")}" aria-label="${tr("Fragennummer")}"></span><input class="mkno" placeholder="${tr("Notiz (optional)")}" aria-label="${tr("Notiz")}"><span class="mkth"></span><button type="button" class="sm mkcam" aria-label="${tr("Screenshot hinzufügen")}" title="${tr("Screenshot hinzufügen")}">${CAM}</button><button type="button" class="sm ghost mkx" aria-label="${tr("Zeile entfernen")}">×</button></div>`);return $("mkRows").lastElementChild};
+    const takeImgs=async(files,row)=>{$("mkErr").textContent="";
+      for(const f of files){ if(imgsUsed()>=MARK_LIMIT){$("mkErr").textContent=tr("Obergrenze von {0} Screenshots erreicht – weitere Fragen bitte nur mit Nummer eintragen.",MARK_LIMIT);break}
+        let v; try{v=await shrinkImg(f)}catch(err){$("mkErr").textContent=tr("Das Bild konnte nicht gelesen werden.");continue}
+        const empty=[...$("mkRows").children].find(r=>!mrows.get(r.dataset.k)&&!r.querySelector(".mkq").value);
+        const r=row&&!mrows.get(row.dataset.k)?row:(empty||addRow()); setThumb(r,v); row=null}};
+    addRow();
+    $("mkMore").onclick=()=>{addRow().querySelector(".mkq").focus()};
+    $("mkShots").onclick=async()=>takeImgs(await pickImgs(true));
+    $("mkRows").addEventListener("input",ev=>{if(ev.target.classList.contains("mkq"))ev.target.value=ev.target.value.replace(/\D/g,"")});
+    $("mkRows").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.tagName==="INPUT"){ev.preventDefault();const r=ev.target.closest(".mkr");(r.nextElementSibling||addRow()).querySelector(".mkq").focus()}});
+    $("mkRows").addEventListener("focusin",ev=>{curRow=ev.target.closest(".mkr")});
+    $("mkRows").addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b)return;const r=b.closest(".mkr");
+      if(b.classList.contains("mkx")){mrows.delete(r.dataset.k);r.remove();if(!$("mkRows").children.length)addRow();return}
+      if(b.classList.contains("mkcam")) takeImgs(await pickImgs(false),r)});
+    onPasteImg=files=>{if($("wMk").style.display==="none")return false;const a=document.activeElement;takeImgs(files,curRow&&a&&curRow.contains(a)?curRow:null);return true};
     $("lvlInfo").onclick=()=>{const h=$("lvlHelp");h.hidden=!h.hidden;$("lvlInfo").setAttribute("aria-expanded",String(!h.hidden))};
     $("fSubj").onchange=()=>{touched=true;fillPools(false)};$("fLvl").onchange=()=>{touched=true;fillPools(false)};$("fPool").onchange=()=>{touched=true;setTot(true)};
     $("fStat").onchange=upd;$("fCor").oninput=upd;$("fTot").oninput=()=>{touched=true;slide();upd()};
@@ -1020,13 +1249,16 @@ function entryDialog(init){
       if(st==="done"){ if(t===""||+t<=0||c===""||+c<0||+c>+t){$("fErr").textContent=tr("Bitte Richtig und Fragen gesamt prüfen (Richtig darf nicht größer als gesamt sein).");return}
         out.correct=+c;out.total=+t } else {out.correct=null;out.total=t===""?null:+t}
       if(out.end&&out.end<out.start){$("fErr").textContent=tr("Das Enddatum liegt vor dem Startdatum.");return}
+      const mkl=st==="done"?[...$("mkRows").children].map(r=>({q:r.querySelector(".mkq").value.trim(),note:r.querySelector(".mkno").value.trim(),img:mrows.get(r.dataset.k)||null})).filter(x=>x.q||x.img):[];
+      const mkSuf=mkl.length?" · "+(mkl.length===1?tr("1 Frage gemerkt"):tr("{0} Fragen gemerkt",mkl.length)):"";
       closeDlg();
       const orig=entries.find(x=>x.id===e.id); const wasDone=!!orig&&orig.status==="done";
       if(out.status==="done"&&!wasDone){const p=pct(out);
-        if(p>=75) toast(tr("Bestanden – {0} %",p),tr("{0} · {1}/{2} richtig",out.code,out.correct,out.total),"g",true);
-        else toast(p>=65?tr("{0} % – knapp daneben",p):tr("{0} % – unter 75 %",p),tr("{0} · noch {1} Richtige bis 75 %",out.code,Math.ceil(out.total*0.75)-out.correct),cls(p),false);}
+        if(p>=75) toast(tr("Bestanden – {0} %",p),tr("{0} · {1}/{2} richtig",out.code,out.correct,out.total)+mkSuf,"g",true);
+        else toast(p>=65?tr("{0} % – knapp daneben",p):tr("{0} % – unter 75 %",p),tr("{0} · noch {1} Richtige bis 75 %",out.code,Math.ceil(out.total*0.75)-out.correct)+mkSuf,cls(p),false);}
       else if(out.status==="running"&&isNew) toast(tr("Test gestartet"),tr("{0} steht jetzt unter „In Arbeit“",out.code),"n",true);
-      try{await saveEntry(out)}catch(err){alertDlg(tr("Speichern fehlgeschlagen: ")+(err&&err.code||err))}};
+      const pe=saveEntry(out); addMarksFromTest(out,mkl);
+      try{await pe}catch(err){alertDlg(tr("Speichern fehlgeschlagen: ")+(err&&err.code||err))}};
   });
 }
 function confirmDlg(text,okLabel,fn){
@@ -1119,7 +1351,9 @@ function settingsDialog(exInit){
   });
 }
 async function exportData(){
-  const data=JSON.stringify({app:"ATPLQ Tracker",exportedAt:new Date().toISOString(),entries,settings},null,1);
+  const imgs={};
+  if(marks.some(m=>m.img)){try{const sn=await getDocs(collection(fs,"users",user.uid,"markimg"));sn.docs.forEach(d=>{imgs[d.id]=d.data().data})}catch(e){}}
+  const data=JSON.stringify({app:"ATPLQ Tracker",exportedAt:new Date().toISOString(),entries,settings,marks:marks.map(m=>imgs[m.id]?{...m,imgData:imgs[m.id]}:m)},null,1);
   const name="atplq-tracker-backup-"+today()+".json";
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
@@ -1131,13 +1365,24 @@ async function importData(o){
   const ops=[...old.filter(e=>!clean.find(c=>c.id===e.id)).map(e=>b=>b.delete(uref("entries",e.id))),...clean.map(e=>{const {id,...body}=e;return b=>b.set(uref("entries",id),body)})];
   for(let i=0;i<ops.length;i+=400){const b=writeBatch(fs);ops.slice(i,i+400).forEach(f=>f(b));await b.commit()}
   await setDoc(uref("config","settings"),JSON.parse(JSON.stringify(settings)));
-  alertDlg(tr("{0} Tests aus dem Backup übernommen.",clean.length));
+  if(Array.isArray(o.marks)){
+    let left=MARK_LIMIT;
+    const cm=o.marks.map(m=>{const c=cleanMark(m);if(c&&typeof m.imgData==="string"&&/^data:image\//.test(m.imgData)&&m.imgData.length<900000&&left>0){c.img=true;c._img=m.imgData;left--}return c}).filter(Boolean);
+    const oldM=marks.slice();
+    const mops=[...oldM.filter(m=>!cm.find(c=>c.id===m.id)).map(m=>b=>{b.delete(uref("marks",m.id));b.delete(uref("markimg",m.id))}),
+      ...cm.map(c=>{const {id,_img,...body}=c;return b=>{b.set(uref("marks",id),body);if(!_img)b.delete(uref("markimg",id))}})];
+    for(let i=0;i<mops.length;i+=200){const b=writeBatch(fs);mops.slice(i,i+200).forEach(f=>f(b));await b.commit()}
+    imgCache.clear();
+    for(const c of cm) if(c._img){await setDoc(uref("markimg",c.id),{data:c._img});imgCache.set(c.id,c._img)}
+    alertDlg(tr("{0} Tests und {1} Merkfragen aus dem Backup übernommen.",clean.length,cm.length));
+  } else alertDlg(tr("{0} Tests aus dem Backup übernommen.",clean.length));
 }
 
 /* ---------- events ---------- */
 document.getElementById("btnStart").onclick=()=>entryDialog({status:"running",code:curSubj()?curSubj()+"-01":""});
 document.getElementById("btnAdd").onclick=()=>entryDialog({status:"done",end:today(),code:curSubj()?curSubj()+"-01":""});
 document.getElementById("btnSettings").onclick=()=>settingsDialog();
+document.getElementById("btnMarks").onclick=()=>{if(location.hash==="#merk")render();else location.hash="merk"};
 document.getElementById("btnInfo").onclick=()=>newsDialog();
 const themeBtn=document.getElementById("btnTheme"), darkMQ=matchMedia("(prefers-color-scheme: dark)");
 const isDark=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":darkMQ.matches};
@@ -1149,8 +1394,16 @@ darkMQ.addEventListener&&darkMQ.addEventListener("change",paintTheme);
 paintTheme();
 const curSubj=()=>{const m=/^#s-(\d{3})$/.exec(location.hash);return m?m[1]:null};
 V.addEventListener("click",ev=>{
-  const t=ev.target.closest("button,[data-subj]"); if(!t) return;
+  const t=ev.target.closest("button,[data-subj],[data-mkbig]"); if(!t) return;
   const d=t.dataset;
+  if(d.mkadd!==undefined){markDialog({code:d.mkadd});return}
+  if(d.mkedit){const m=marks.find(x=>x.id===d.mkedit);if(m)markDialog(m);return}
+  if(d.mkimg){mkOpen.has(d.mkimg)?mkOpen.delete(d.mkimg):mkOpen.add(d.mkimg);render();return}
+  if(d.mkbig){const v=imgCache.get(d.mkbig);if(v)showDlg(`<img class="bigimg" alt="Screenshot" src="${v}"><div class="dact"><button type="button" class="pri" id="bgOk">${tr("Schließen")}</button></div>`,()=>{dlg.classList.add("wide");document.getElementById("bgOk").onclick=closeDlg});return}
+  if(d.mkf){markF.st=d.mkf;render();return}
+  if(d.mkall!==undefined){markF={subj:d.mkall,st:"all"};if(location.hash==="#merk")render();else location.hash="merk";return}
+  if(d.go){const c=d.go;openHit({subj:subjOf(c),ch:c.slice(0,6),code:c});return}
+  if(d.ashelp){asHelp=!asHelp;const h=document.getElementById("asHelp");if(h)h.hidden=!asHelp;t.setAttribute("aria-expanded",String(asHelp));return}
   if(d.subj){location.hash="s-"+d.subj;return}
   if(d.plan){planDialog();return}
   if(d.seg){const[k,v]=d.seg.split(":");chartMode[k]=v;render();return}
@@ -1166,7 +1419,11 @@ V.addEventListener("click",ev=>{
   if(d.padd){poolDialog(null,d.padd);return}
   if(t.id==="btnEditPools"){editPools=!editPools;render();return}
 });
-window.addEventListener("hashchange",()=>{render();if(pendingHit){const o=pendingHit;pendingHit=null;requestAnimationFrame(()=>{const r=document.getElementById("r-"+o.code);if(r){r.scrollIntoView({block:"center"});r.classList.add("flash")}})}else window.scrollTo(0,0)});
+V.addEventListener("change",ev=>{const t=ev.target;
+  if(t.dataset&&t.dataset.mkok){const m=marks.find(x=>x.id===t.dataset.mkok);if(m)saveMark({...m,ok:t.checked}).catch(err=>alertDlg(tr("Speichern fehlgeschlagen: ")+(err&&err.code||err)));return}
+  if(t.id==="mkSubj"){markF.subj=t.value;render()}});
+document.addEventListener("paste",ev=>{if(!dlg.open||!onPasteImg)return;const it=[...((ev.clipboardData&&ev.clipboardData.items)||[])].filter(i=>i.kind==="file"&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);if(!it.length)return;if(onPasteImg(it)!==false)ev.preventDefault()});
+window.addEventListener("hashchange",()=>{render();if(pendingHit){const o=pendingHit;pendingHit=null;requestAnimationFrame(()=>{const r=document.getElementById(o.flash||"r-"+o.code);if(r){r.scrollIntoView({block:"center"});r.classList.add("flash")}})}else window.scrollTo(0,0)});
 {const q=document.getElementById("q"), box=document.getElementById("sres");
  q.addEventListener("input",()=>runSearch(q.value));
  q.addEventListener("focus",()=>{if(q.value.trim())runSearch(q.value)});
